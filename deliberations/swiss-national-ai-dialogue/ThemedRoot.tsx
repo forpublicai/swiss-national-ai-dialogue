@@ -77,7 +77,7 @@ export function SnadThemedRoot({ children }: { children: ReactNode }) {
       className={`${snadSans.variable} ${snadDisplay.variable} ${styles.root}`}
     >
       <style>{
-        'html:has([data-theme-root="swiss-national-ai-dialogue"]),html:has([data-theme-root="swiss-national-ai-dialogue"]) body{background-color:#f6f6f6}'
+        'html:has([data-theme-root="swiss-national-ai-dialogue"]),html:has([data-theme-root="swiss-national-ai-dialogue"]) body{background-color:#ffffff}'
       }</style>
       {children}
     </div>
