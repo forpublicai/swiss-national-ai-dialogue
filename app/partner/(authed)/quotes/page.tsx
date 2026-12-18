@@ -3,8 +3,6 @@ import { SignOutButton } from "../../_components/SignOutButton";
 
 export const dynamic = "force-dynamic";
 
-// The partner-facing quote curation: the SAME panel as /admin/<slug>/quotes,
-// writing through /api/partner/snad (each handler re-verifies the session).
 export default async function PartnerQuotesPage() {
   await requireActivePartnerSession();
   const [{ QuotesPanel }, { AdminTabs }] = await Promise.all([

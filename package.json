@@ -19,7 +19,9 @@
     "db:studio": "drizzle-kit studio",
     "dev:db": "docker compose up -d && DATABASE_URL=postgresql://postgres:postgres@localhost:5433/dialogue_dev pnpm db:migrate",
     "dev:db:down": "docker compose down",
-    "dev:db:reset": "docker compose down -v && pnpm dev:db"
+    "dev:db:reset": "docker compose down -v && pnpm dev:db",
+    "db:deploy": "tsx scripts/migrate.ts",
+    "vercel-build": "pnpm db:deploy && next build"
   },
   "dependencies": {
     "@amplitude/analytics-browser": "^2.27.0",
@@ -31,9 +33,10 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
+    "fflate": "^0.8.2",
     "lucide-react": "^0.454.0",
     "motion": "^12.38.0",
-    "next": "15.5.23",
+    "next": "16.5.2",
     "pg": "^8.16.0",
     "radix-ui": "^1.4.3",
     "react": "19.2.4",
@@ -65,5 +68,8 @@
     "typescript": "^5.8.3"
   },
   "license": "MIT",
-  "packageManager": "pnpm@9.15.4"
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  }
 }

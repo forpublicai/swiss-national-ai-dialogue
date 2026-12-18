@@ -6,7 +6,7 @@ then talk with an AI interviewer (Apertus) that helps them put their views into 
 short quote. Results, quotes, and the questionnaire itself are managed from an admin
 dashboard.
 
-Next.js 15 (App Router) + PostgreSQL (Drizzle ORM). Any OpenAI-compatible endpoint
+Next.js 16 (App Router) + PostgreSQL (Drizzle ORM). Any OpenAI-compatible endpoint
 serving Apertus works as the model backend.
 
 ## Quick start (Docker)
@@ -40,7 +40,8 @@ All configuration is environment variables; see `.env.example`.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `DATABASE_URL` | yes | PostgreSQL connection string (on Neon, the pooled one) |
+| `DATABASE_URL_UNPOOLED` | on Vercel + Neon | Direct connection used only by `pnpm db:deploy` |
 | `LLM_BASE_URL` | yes | OpenAI-compatible endpoint, without `/v1` |
 | `LLM_API_KEY` | yes | Bearer token for that endpoint |
 | `LLM_MODEL` | no | Model id (default `apertus-ai/Apertus-v1.5-70B-integration`) |
@@ -49,7 +50,27 @@ All configuration is environment variables; see `.env.example`.
 | `NEXT_PUBLIC_AMPLITUDE_ID` | no | Amplitude analytics, loaded only after cookie consent |
 | `SERVER_ACTIONS_ALLOWED_ORIGINS` | no | Extra hostnames for server actions behind a Host-rewriting proxy |
 
-## Admin surfaces
+## Deploy on Vercel + Neon
+
+`vercel.json` builds with `pnpm vercel-build`, which runs `pnpm db:deploy`
+(migrations plus the first-time questionnaire seed) before `next build`. On
+Vercel the app skips the boot-time migration, so a schema change ships with the
+deploy that needs it.
+
+1. Create a Neon project in an EU region (`aws-eu-central-1`, Frankfurt, sits
+   next to Vercel's `fra1`, which `vercel.json` pins). The app needs no
+   extensions.
+2. Import this repository as a Vercel project and set, for **Production** only:
+   `DATABASE_URL` (Neon's pooled string, host contains `-pooler`),
+   `DATABASE_URL_UNPOOLED` (the direct string), `LLM_BASE_URL`, `LLM_API_KEY`,
+   `LLM_MODEL`, `ADMIN_PASSWORD`, `PARTNER_SESSION_SECRET` and
+   `PARTNER_ADMIN_SLUG=swiss-national-ai-dialogue`.
+   Preview builds without `DATABASE_URL` skip migrations, so they never touch
+   the production database.
+3. Deploy, then add your domain in the Vercel project and point its DNS at the
+   record Vercel shows.
+
+
 
 - **`/admin`**: the full dashboard (results, participants, questions, quotes, the
   questionnaire editor, and access keys). Protected by `ADMIN_PASSWORD`; put it

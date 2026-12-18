@@ -1,10 +1,5 @@
 import { DRAFT_MARKER } from "@/deliberations/swiss-national-ai-dialogue/interviewer-prompts";
 
-// ── Parsers, mirrored from server/draft-chat.ts ──────────────────────────────
-// draft-chat.ts does not export these and cannot be imported here (it pulls in
-// @/db). They are short and stable; if the runtime's parsing changes, change
-// them here too or the harness stops measuring what ships.
-
 const WRAPPING_QUOTE_PAIRS: Array<[string, string]> = [
   ['"', '"'],
   ["“", "”"],
@@ -37,18 +32,11 @@ export function parseEditorDraft(raw: string, maxLength: number): string | null 
   return text.slice(0, maxLength).trim() || null;
 }
 
-// The reply pass should never emit a DRAFT: line, but the runtime strips one as
-// a safety net, so the harness scores what a participant would actually see.
 export function stripMarkerLine(full: string): string {
   if (full.startsWith(DRAFT_MARKER)) return "";
   const at = full.indexOf(`\n${DRAFT_MARKER}`);
   return (at === -1 ? full : full.slice(0, at)).trim();
 }
-
-// ── Mechanical metrics ──────────────────────────────────────────────────────
-// Cheap, deterministic counts for the failures that are unambiguous. They catch
-// regressions the judge scores softly, but they are not the whole picture: read
-// transcripts (--transcripts) before believing any of it.
 
 export type Turn = {
   role: "assistant" | "user";
@@ -59,8 +47,6 @@ export type Turn = {
 const words = (text: string): string[] =>
   text.trim().split(/\s+/).filter(Boolean);
 
-// Longest run of words shared by a reply and the contribution: the interviewer
-// reading the card back out loud, which the card already shows them.
 function longestSharedRun(a: string, b: string): number {
   const left = words(a.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ""));
   const right = words(b.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ""));

@@ -1,16 +1,3 @@
-// Persona evals for the two contribution interviewers — the end-of-dialogue
-// quote interview and the MCQ "Other…" assist. Runs the real two-pass turn from
-// server/draft-chat.ts (capture pass, then reply pass with the per-turn director
-// note) against the live prompts, with an LLM role-playing the participant and a
-// second one scoring the interviewer. See README.md.
-//
-//   pnpm eval:interviews
-//   pnpm eval:interviews --packs=production,candidate --transcripts
-//
-// No database and no dev server: the prompt builders are pure string building,
-// so nothing here touches snad.chats or writes an eval_run. Results print to
-// stdout and, with --out, to a json file you are expected to throw away.
-
 import { writeFileSync } from "node:fs";
 
 import {
@@ -42,9 +29,6 @@ import { PACKS, type PromptPack, type TurnContext } from "./packs";
 // server/draft-chat.ts keeps this local to the "other" branch; mirrored here.
 const OTHER_MAX_LENGTH = 200;
 
-// How many participant messages a run allows before it is cut off. Six is well
-// past where a healthy exchange converges, so hitting the cap is itself a
-// finding.
 const MAX_EXCHANGES = 6;
 
 const CONCURRENCY = 8;
@@ -68,9 +52,6 @@ async function runConversation(
 ): Promise<Omit<Run, "metrics" | "verdict">> {
   const maxLength =
     scenario.mode === "other" ? OTHER_MAX_LENGTH : CONTRIBUTION_MAX_LENGTH;
-  // What the chat row would hold. The closing exchange stores its kickoff as a
-  // real turn; the "other" assist does not, so its kickoff only ever appears in
-  // the reply pass's message list.
   const stored: SnadChatTurn[] =
     scenario.mode === "closing"
       ? [{ role: "assistant", content: scenario.kickoff }]
@@ -79,9 +60,6 @@ async function runConversation(
   let draft: string | null = null;
   let endedBy: Run["endedBy"] = persona.script ? "script" : "cap";
 
-  // A scripted persona replaces the simulator: the same words every run, so a
-  // specific regression stays checkable. It runs out of script instead of
-  // emitting the leave sentinel.
   const cap = persona.script ? persona.script.length : MAX_EXCHANGES;
 
   for (let exchange = 1; exchange <= cap; exchange += 1) {
@@ -114,8 +92,6 @@ async function runConversation(
     stored.push({ role: "user", content: said });
     turns.push({ role: "user", content: said });
 
-    // ── Capture pass, exactly as the runtime orders it: it runs first so the
-    // director note can be derived from what actually landed on the card.
     const captureContext: TurnContext = {
       scenario,
       messages: stored,
@@ -128,14 +104,10 @@ async function runConversation(
       system: pack.editSystem(captureContext),
       messages: [{ role: "user", content: pack.editUser(captureContext) }],
     });
-    // NONE (or a transient failure) leaves the standing draft alone, so a
-    // captured contribution never regresses to empty.
     const nextDraft: string | null = parseEditorDraft(captured, maxLength) ?? draft;
     const changedThisTurn = nextDraft !== draft;
     draft = nextDraft;
 
-    // ── Reply pass: standing conduct in the system prompt, the turn's move in
-    // a trailing director turn that is never persisted or shown.
     const replyContext: TurnContext = {
       scenario,
       messages: stored,
@@ -189,8 +161,6 @@ function mean(values: number[]): string {
 
 function report(runs: Run[], packNames: string[]): void {
   for (const name of packNames) {
-    // A run where the participant never spoke scored nothing: simulator noise
-    // that would otherwise drag an arm down by a whole point.
     const mine = runs.filter((run) => run.pack === name && run.metrics.replies > 0);
     const skipped = runs.filter(
       (run) => run.pack === name && run.metrics.replies === 0,

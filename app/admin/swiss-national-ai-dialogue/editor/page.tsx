@@ -17,7 +17,7 @@ export default function SnadStudyEditorPage() {
         <h1 className="text-2xl font-bold">Swiss National AI Dialogue</h1>
         <AdminTabs surface="admin" current="settings" />
       </header>
-      <StudyEditor apiBase="/api/admin/snad" />
+      <StudyEditor audience="admin" />
     </main>
   );
 }

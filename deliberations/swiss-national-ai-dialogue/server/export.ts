@@ -1,4 +1,5 @@
-import { desc, eq, inArray } from "drizzle-orm";
+import { desc, eq, inArray, sql } from "drizzle-orm";
+import { strToU8, zipSync } from "fflate";
 
 import { db } from "@/db";
 import {
@@ -14,6 +15,7 @@ import { wrapUpSpecsOf } from "./progress";
 import { buildOpenerIndex } from "./sessions";
 import { parsePinnedStudyDefinition } from "./study";
 import {
+  SNAD_EMAIL_STEP_ID,
   SNAD_NPS_STEP_ID,
   SNAD_SHAPE_QUESTION_EN,
   SNAD_SHAPE_STEP_ID,
@@ -33,7 +35,33 @@ function toCsv(rows: string[][]): string {
 }
 
 export async function sessionsCsv(): Promise<string> {
-  const { participants } = await listParticipants();
+  const [{ participants }, versionRows, emailRows] = await Promise.all([
+    listParticipants(),
+    db
+      .select({
+        id: snadSessions.id,
+        studyVersionId: snadSessions.studyVersionId,
+      })
+      .from(snadSessions),
+    db
+      .select({
+        sessionId: snadResponses.sessionId,
+        answer: snadResponses.answer,
+      })
+      .from(snadResponses)
+      .where(eq(snadResponses.stepId, SNAD_EMAIL_STEP_ID)),
+  ]);
+  const versionBySession = new Map(
+    versionRows.map((row) => [row.id, row.studyVersionId]),
+  );
+  const leftEmail = new Set(
+    emailRows
+      .filter(
+        (row) =>
+          typeof row.answer?.email === "string" && row.answer.email.trim(),
+      )
+      .map((row) => row.sessionId),
+  );
   return toCsv([
     [
       "session_id",
@@ -55,6 +83,8 @@ export async function sessionsCsv(): Promise<string> {
       "elapsed_ms",
       "quote_interview_replies",
       "other_chat_count",
+      "study_version_id",
+      "left_email",
     ],
     ...participants.map((participant) => [
       participant.id,
@@ -76,6 +106,8 @@ export async function sessionsCsv(): Promise<string> {
       String(participant.elapsedMs),
       String(participant.quoteInterviewReplies),
       String(participant.otherChatCount),
+      versionBySession.get(participant.id) ?? "",
+      String(leftEmail.has(participant.id)),
     ]),
   ]);
 }
@@ -304,4 +336,78 @@ export async function chatsCsv(): Promise<string> {
       ),
     ),
   ]);
+}
+
+const BUNDLE_README = `SNAD data bundle
+
+sessions.csv   One row per participant. study_version_id joins to
+               study-versions/ (the file name ends in the first 8 characters of
+               the id). left_email is true when the participant gave an email;
+               the address itself is never exported.
+answers.csv    One row per question answered. answer_json is the raw answer:
+               {"nps": n, "comment"?}, {"text"} for the suggested next
+               question, otherwise the card's own shape. skipped marks skips.
+chats.csv      Closing-interview and "Other..." conversations, one row per
+               message, ordered by turn_index within a session and chat_type.
+quotes.csv     Every contribution with its moderation status and featured flag.
+study-versions/  The full questionnaire definition (questions and options in
+               every language, wrap-up, onboarding, AI prompts and model) for
+               each version that has sessions; index.json lists them all.
+`;
+
+export async function bundleZip(): Promise<Uint8Array> {
+  const [sessions, answers, chats, quotes, versions, sessionCounts] =
+    await Promise.all([
+      sessionsCsv(),
+      answersCsv(),
+      chatsCsv(),
+      quotesCsv(),
+      db
+        .select({
+          id: snadStudyVersions.id,
+          label: snadStudyVersions.label,
+          notes: snadStudyVersions.notes,
+          createdAt: snadStudyVersions.createdAt,
+          definition: snadStudyVersions.definition,
+        })
+        .from(snadStudyVersions)
+        .orderBy(desc(snadStudyVersions.createdAt)),
+      db
+        .select({
+          studyVersionId: snadSessions.studyVersionId,
+          count: sql<number>`count(*)::int`,
+        })
+        .from(snadSessions)
+        .groupBy(snadSessions.studyVersionId),
+    ]);
+  const countByVersion = new Map(
+    sessionCounts.map((row) => [row.studyVersionId, row.count]),
+  );
+  const used = versions.filter((version) => countByVersion.has(version.id));
+  return zipSync({
+    "README.txt": strToU8(BUNDLE_README),
+    "sessions.csv": strToU8(sessions),
+    "answers.csv": strToU8(answers),
+    "chats.csv": strToU8(chats),
+    "quotes.csv": strToU8(quotes),
+    "study-versions/index.json": strToU8(
+      JSON.stringify(
+        versions.map(({ id, label, notes, createdAt }) => ({
+          id,
+          label,
+          notes,
+          createdAt,
+          sessionCount: countByVersion.get(id) ?? 0,
+        })),
+        null,
+        1,
+      ),
+    ),
+    ...Object.fromEntries(
+      used.map((version) => [
+        `study-versions/${version.createdAt.toISOString().slice(0, 10)}-${version.id.slice(0, 8)}.json`,
+        strToU8(JSON.stringify(version.definition, null, 1)),
+      ]),
+    ),
+  });
 }

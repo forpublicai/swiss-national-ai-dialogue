@@ -1,11 +1,3 @@
-// Headless shims for importing Next per-deliberation server manifests under
-// tsx (eval scripts), outside Next.js. Server manifests import CSS modules
-// (`import styles from "*.module.css"`) and next/font loaders — neither runs
-// under plain tsx. Rather than fight tsx for the load slot, we register a
-// synchronous resolve hook (module.registerHooks applies to CJS require too)
-// that redirects those specifiers to real shim files tsx transforms normally.
-// Load AFTER tsx so our resolve runs first:
-//   node --import tsx --import file://<abs>/scripts/lib/css-stub.mjs script.ts
 import { registerHooks } from "node:module";
 import { dirname, resolve as pathResolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

@@ -119,7 +119,7 @@ function formatDate(value: string | Date): string {
   }).format(new Date(value));
 }
 
-export function StudyEditor({ apiBase }: { apiBase: string }) {
+export function StudyEditor({ audience }: { audience: "admin" | "partner" }) {
   const [versions, setVersions] = useState<SnadStudyVersionSummary[]>([]);
   const [view, setView] = useState<View>({ mode: "home" });
   const [inspected, setInspected] = useState<{
@@ -138,7 +138,7 @@ export function StudyEditor({ apiBase }: { apiBase: string }) {
   );
 
   const refresh = useCallback(async () => {
-    const response = await fetch(`${apiBase}/study-versions`);
+    const response = await fetch(`/api/${audience}/snad/study-versions`);
     if (!response.ok) {
       setErrors(await readError(response));
       return [] as SnadStudyVersionSummary[];
@@ -148,11 +148,11 @@ export function StudyEditor({ apiBase }: { apiBase: string }) {
     };
     setVersions(body.versions);
     return body.versions;
-  }, [apiBase]);
+  }, [audience]);
 
   const fetchVersion = useCallback(
     async (id: string) => {
-      const response = await fetch(`${apiBase}/study-versions/${id}`);
+      const response = await fetch(`/api/${audience}/snad/study-versions/${id}`);
       if (!response.ok) {
         setErrors(await readError(response));
         return null;
@@ -162,7 +162,7 @@ export function StudyEditor({ apiBase }: { apiBase: string }) {
         definition: SnadStudyDefinition;
       };
     },
-    [apiBase],
+    [audience],
   );
 
   const reloadActive = useCallback(async () => {
@@ -209,7 +209,7 @@ export function StudyEditor({ apiBase }: { apiBase: string }) {
   };
 
   const activate = async (id: string): Promise<boolean> => {
-    const response = await fetch(`${apiBase}/study-versions/${id}/activate`, {
+    const response = await fetch(`/api/${audience}/snad/study-versions/${id}/activate`, {
       method: "POST",
     });
     if (!response.ok) {
@@ -241,7 +241,7 @@ export function StudyEditor({ apiBase }: { apiBase: string }) {
     definition: SnadStudyDefinition,
     notes: string,
   ): Promise<string | null> => {
-    const response = await fetch(`${apiBase}/study-versions`, {
+    const response = await fetch(`/api/${audience}/snad/study-versions`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ definition, notes: notes.trim() || null }),

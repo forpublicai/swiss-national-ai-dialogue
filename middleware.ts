@@ -58,7 +58,7 @@ export function middleware(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = [
     `default-src 'self'`,
-    `script-src 'self' 'nonce-${nonce}' https://*.amplitude.com`,
+    `script-src 'self' 'nonce-${nonce}'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://*.amplitude.com`,
     // style-src retains 'unsafe-inline' because next/font injects an inline
     // <style> block into <head> at render time (one per font family) and the
     // Next.js font loader does not accept or forward a nonce.  All React

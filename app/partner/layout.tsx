@@ -1,10 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 
-// Mirrors AdminLayout (app/admin/layout.tsx): the partner surface is the
-// same internal, scientific tool re-scoped to the neutral zinc "default"
-// theme, with the same two token overrides (readable link blue + darker
-// muted text on the white background). See the admin layout for the full
-// rationale.
 const PARTNER_TOKENS = {
   "--secondary": "#2563eb",
   "--secondary-foreground": "#ffffff",

@@ -19,12 +19,6 @@ const eslintConfig = [
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  // Server/client boundary for per-deliberation manifests. The two-file
-  // convention (server.ts server-only; client.tsx client-only) keeps
-  // `next/font` loaders and other RSC-only modules from being pulled into
-  // the client bundle, and keeps client React components out of server
-  // graphs. Catching this at lint time is much cheaper than a silent
-  // bundle-size regression.
   {
     files: ["deliberations/*/client*.{ts,tsx}"],
     rules: {
