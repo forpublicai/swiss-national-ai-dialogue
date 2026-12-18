@@ -215,6 +215,24 @@ describe("sessionsCsv", () => {
     expect(csv).not.toContain("private@example.com");
   });
 
+  it("says which sessions were practice runs", async () => {
+    const counted = await seedSession("ZH");
+    const practice = await seedSession("BE");
+    await db
+      .update(snadSessions)
+      .set({ practice: true })
+      .where(sql`${snadSessions.id} = ${practice}`);
+
+    const rows = records(await sessionsCsv());
+
+    expect(rows.find((row) => row.session_id === counted)).toMatchObject({
+      practice: "false",
+    });
+    expect(rows.find((row) => row.session_id === practice)).toMatchObject({
+      practice: "true",
+    });
+  });
+
   it("carries the study version each session was pinned to", async () => {
     const sessionId = await seedSession("ZH");
     const [{ studyVersionId }] = await db
