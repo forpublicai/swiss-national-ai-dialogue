@@ -8,10 +8,6 @@ import { cn } from "@/components/ui";
 
 import { BorderBeam } from "../border-beam";
 
-import {
-  trackInterviewerOffered,
-  trackInterviewerReplied,
-} from "../../analytics";
 
 import { RetryLine, WALL_AUTO_ADVANCE_MS } from "../cards/SwissContributionCard";
 import { SwissQuoteWall } from "../quotes/SwissQuoteCards";
@@ -97,23 +93,12 @@ export function SwissClosingInterview({
     if (offeredRef.current) return;
     if (streaming || error || turns.length > 0) {
       offeredRef.current = true;
-      trackInterviewerOffered({
-        campaignSlug: slug,
-        context: "closing",
-        ref: null,
-      });
     }
   }, [streaming, error, turns.length, slug]);
   const replyCountRef = useRef(0);
 
   const submitMessage = (message: string) => {
     replyCountRef.current += 1;
-    trackInterviewerReplied({
-      campaignSlug: slug,
-      context: "closing",
-      ref: null,
-      turnIndex: replyCountRef.current,
-    });
     send(message);
   };
 

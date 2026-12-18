@@ -3,7 +3,6 @@
 import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -11,10 +10,6 @@ import { GripVertical } from "lucide-react";
 
 import { cn, Textarea } from "@/components/ui";
 
-import {
-  trackQuestionAnswered,
-  trackQuestionShown,
-} from "../../analytics";
 
 import type { AwaitingEventOf } from "../../types";
 import {
@@ -32,11 +27,9 @@ type RankingStep = Extract<
   { kind: "ranking" }
 >;
 
-const SLUG = "swiss-national-ai-dialogue";
 
 const DRAG_THRESHOLD = 6;
 
-const shownFired = new Set<string>();
 
 function optionKey(o: { id?: string; label: string }): string {
   return o.id ?? o.label;
@@ -51,7 +44,6 @@ function committedOrder(answer: Record<string, unknown> | null): string[] | null
 
 export function SwissRankingCard({
   step,
-  theme,
   answer,
   onAnswer,
   readOnly,
@@ -89,17 +81,6 @@ export function SwissRankingCard({
   const dragStartYRef = useRef(0);
   const dragMovedRef = useRef(false);
 
-  const themeSlug = theme?.trim() || "unknown";
-  useEffect(() => {
-    if (readOnly || resolved || shownFired.has(step.question)) return;
-    shownFired.add(step.question);
-    trackQuestionShown({
-      campaignSlug: SLUG,
-      theme: themeSlug,
-      openerId: step.opener_id ?? null,
-      kind: "ranking",
-    });
-  }, [readOnly, resolved, step.question, step.opener_id, themeSlug]);
 
   const orderFromPointer = (key: string, clientY: number): string[] | null => {
     const rows = containerRef.current?.querySelectorAll<HTMLElement>(
@@ -161,12 +142,6 @@ export function SwissRankingCard({
 
   const submit = () => {
     if (locked) return;
-    trackQuestionAnswered({
-      campaignSlug: SLUG,
-      theme: themeSlug,
-      openerId: step.opener_id ?? null,
-      kind: "ranking",
-    });
     const other = otherText.trim();
     onAnswer({ order, ...(other ? { other } : {}) });
   };

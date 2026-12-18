@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 
-import { SnadCookieConsentMount } from "./ui/landing/SnadCookieConsentMount";
 import styles from "./theme.module.css";
 
 const snadSans = localFont({
@@ -77,7 +76,6 @@ export function SnadThemedRoot({ children }: { children: ReactNode }) {
       data-cookie-consent="required"
       className={`${snadSans.variable} ${snadDisplay.variable} ${styles.root}`}
     >
-      <SnadCookieConsentMount />
       <style>{
         'html:has([data-theme-root="swiss-national-ai-dialogue"]),html:has([data-theme-root="swiss-national-ai-dialogue"]) body{background-color:#f6f6f6}'
       }</style>

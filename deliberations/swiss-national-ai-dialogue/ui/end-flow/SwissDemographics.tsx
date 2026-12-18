@@ -22,9 +22,6 @@ import {
 import { usePausableHold } from "../use-pausable-hold";
 import { SwissPostScreen } from "./SwissPostScreen";
 import { WRAP_UP_EMAIL_MARKER } from "./wrap-up-progress";
-import {
-  trackResultsEmail,
-} from "../../analytics";
 import type { SnadSequenceStep } from "../../types";
 import { useSwissDict } from "../../i18n";
 
@@ -168,7 +165,6 @@ export const SWISS_INPUT_CLASS =
   "border-border bg-card text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:ring-primary/20 w-full rounded-md border px-4 py-3.5 text-[16px] outline-none focus:ring-2";
 
 export function SwissDemographicsScreen({
-  slug,
   questions,
   initialAnswers,
   onPage,
@@ -177,7 +173,6 @@ export function SwissDemographicsScreen({
   onDone,
   peek,
 }: {
-  slug: string;
   questions: SnadSequenceStep[];
   initialAnswers: Record<string, WrapUpAnswer>;
   onPage?: (page: number) => void;
@@ -263,7 +258,6 @@ export function SwissDemographicsScreen({
     if (submittedEmail !== null) {
       return (
         <SwissResultsEmailPage
-          slug={slug}
           readOnly
           submittedEmail={submittedEmail}
           onDone={onDone}
@@ -272,7 +266,6 @@ export function SwissDemographicsScreen({
     }
     return (
       <SwissResultsEmailPage
-        slug={slug}
         initialValue=""
         onResolve={setSubmittedEmail}
         onDone={() => {}}
@@ -282,7 +275,6 @@ export function SwissDemographicsScreen({
   if (peek == null && index >= visiblePages.length) {
     return (
       <SwissResultsEmailPage
-        slug={slug}
         initialValue={submittedEmail ?? ""}
         onResolve={setSubmittedEmail}
         onDone={onDone}
@@ -552,14 +544,12 @@ function QuestionPage({
 }
 
 function SwissResultsEmailPage({
-  slug,
   initialValue,
   readOnly,
   submittedEmail,
   onResolve,
   onDone,
 }: {
-  slug: string;
   initialValue?: string;
   readOnly?: boolean;
   submittedEmail?: string | null;
@@ -578,14 +568,12 @@ function SwissResultsEmailPage({
 
   const finishWithEmail = () => {
     if (!valid) return;
-    trackResultsEmail({ campaignSlug: slug, choice: "submit" });
     recordAnswer("wrapup-email", { email: normalized });
     onResolve?.(normalized);
     onDone();
   };
 
   const finishWithoutEmail = () => {
-    trackResultsEmail({ campaignSlug: slug, choice: "skip" });
     onResolve?.(null);
     onDone();
   };

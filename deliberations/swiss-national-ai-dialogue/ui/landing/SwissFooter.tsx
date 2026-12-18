@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 
-import { requestConsentReopen } from "@/lib/analytics/cookies";
 
 import type { LandingFooterProps } from "../../types";
 import { fill, useSwissDict } from "../../i18n";
@@ -57,14 +56,6 @@ export function SwissFooter({ name }: LandingFooterProps) {
                 >
                   {dict.footer.terms}
                 </Link>
-                {" · "}
-                <button
-                  type="button"
-                  onClick={requestConsentReopen}
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  {dict.cookieConsent.manage}
-                </button>
               </p>
             </div>
           </div>

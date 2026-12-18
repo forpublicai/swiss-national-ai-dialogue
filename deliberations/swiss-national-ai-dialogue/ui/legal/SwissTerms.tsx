@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { requestConsentReopen } from "@/lib/analytics/cookies";
 
 const EFFECTIVE_DATE = "17 July 2026";
 
@@ -41,14 +40,6 @@ function List({ children }: { children: ReactNode }) {
 }
 
 const linkClass = "text-foreground underline underline-offset-2";
-
-function ManageCookies() {
-  return (
-    <button type="button" onClick={requestConsentReopen} className={linkClass}>
-      Manage cookies
-    </button>
-  );
-}
 
 const CONTACT_EMAIL = "contact@ideasforchange.org";
 
@@ -292,7 +283,7 @@ export function SwissTerms() {
           <P>
             <strong>Advertising/measurement partners:</strong> We use advertising
             and measurement trackers to measure and optimize advertising. You can
-            opt out at <ManageCookies />.
+            opt out at the cookie settings.
           </P>
           <List>
             <li>
@@ -358,7 +349,7 @@ export function SwissTerms() {
             </li>
           </List>
           <P>
-            You can manage your cookie preferences at <ManageCookies />.
+            You can manage your cookie preferences at the cookie settings.
           </P>
 
           <SubHeading>6.5 Data Retention</SubHeading>

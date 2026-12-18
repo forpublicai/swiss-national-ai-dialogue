@@ -1,16 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-import {
-  identifyLanguageWhenPermitted,
-  trackLandingViewedWhenPermitted,
-} from "../analytics";
-import { getLocale } from "../i18n";
 import { SnadDialogue } from "./conversation/SnadDialogue";
 import { SnadLanding } from "./landing/SnadLanding";
 import { SwissDevPanel } from "./landing/SwissDevPanel";
-import { useEngagementHeartbeat } from "./useEngagementHeartbeat";
 import type {
   SnadOnboarding,
   SnadSessionPayload,
@@ -55,29 +49,6 @@ export function SnadRoot({
   const [view, setView] = useState<"landing" | "dialogue">(initialView);
   const [session, setSession] = useState(initialSession);
   const showLanding = view === "landing";
-
-  useEngagementHeartbeat({ campaignSlug: SLUG, phase: view });
-
-  useEffect(() => identifyLanguageWhenPermitted(getLocale()), []);
-
-  const landingCtaKind = !session
-    ? ("start" as const)
-    : session.status === "completed"
-      ? ("review" as const)
-      : ("continue" as const);
-  const landingCtaKindRef = useRef(landingCtaKind);
-  landingCtaKindRef.current = landingCtaKind;
-  const landingViewTracked = useRef(false);
-  const landingViewedCleanup = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    if (view !== "landing" || landingViewTracked.current) return;
-    landingViewTracked.current = true;
-    landingViewedCleanup.current = trackLandingViewedWhenPermitted({
-      campaignSlug: SLUG,
-      kind: landingCtaKindRef.current,
-    });
-  }, [view]);
-  useEffect(() => () => landingViewedCleanup.current?.(), []);
 
   const enterDialogue = () => {
     window.history.pushState(window.history.state, "", urlWithDialogueView(true));

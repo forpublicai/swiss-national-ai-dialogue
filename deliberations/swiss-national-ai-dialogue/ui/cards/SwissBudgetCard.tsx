@@ -1,14 +1,10 @@
 "use client";
 
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
 import { cn } from "@/components/ui";
 
-import {
-  trackQuestionAnswered,
-  trackQuestionShown,
-} from "../../analytics";
 
 import type { AwaitingEventOf } from "../../types";
 import {
@@ -26,9 +22,7 @@ type BudgetStep = Extract<
   { kind: "budget" }
 >;
 
-const SLUG = "swiss-national-ai-dialogue";
 
-const shownFired = new Set<string>();
 
 function committedAllocation(
   answer: Record<string, unknown> | null,
@@ -43,7 +37,6 @@ function committedAllocation(
 
 export function SwissBudgetCard({
   step,
-  theme,
   answer,
   onAnswer,
   readOnly,
@@ -67,18 +60,7 @@ export function SwissBudgetCard({
   const spent = Object.values(units).reduce((a, b) => a + b, 0);
   const left = step.total - spent;
 
-  const themeSlug = theme?.trim() || "unknown";
 
-  useEffect(() => {
-    if (readOnly || resolved || shownFired.has(step.question)) return;
-    shownFired.add(step.question);
-    trackQuestionShown({
-      campaignSlug: SLUG,
-      theme: themeSlug,
-      openerId: step.opener_id ?? null,
-      kind: "budget",
-    });
-  }, [readOnly, resolved, step.question, step.opener_id, themeSlug]);
 
   const adjust = (label: string, delta: number) => {
     if (locked) return;
@@ -90,12 +72,6 @@ export function SwissBudgetCard({
 
   const confirm = () => {
     if (locked || left !== 0) return;
-    trackQuestionAnswered({
-      campaignSlug: SLUG,
-      theme: themeSlug,
-      openerId: step.opener_id ?? null,
-      kind: "budget",
-    });
     onAnswer({
       allocation: Object.fromEntries(
         Object.entries(units).filter(([, n]) => n > 0),

@@ -3,17 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 
-import {
-  identifyCanton,
-  trackDialogueCompleted,
-  trackDialogueStarted,
-  trackErrorShown,
-  trackOnboardingCompleted,
-  trackQuestionAnswered,
-  trackReachedWrapUp,
-  trackRetryClicked,
-  trackTopicCompleted,
-} from "../../analytics";
 
 import { SnadConfetti } from "./SnadConfetti";
 import {
@@ -105,11 +94,7 @@ export function SnadDialogue({
   const [advanceSignal, setAdvanceSignal] = useState(0);
   const [confettiBurst, setConfettiBurst] = useState(0);
   const completionsSeededRef = useRef(false);
-  const turnCountRef = useRef(0);
-  const interactionStartedRef = useRef(initialSession !== null);
-  const endedTrackedRef = useRef(initialSession?.status === "completed");
   const completedTopicsRef = useRef<Set<string>>(new Set());
-  const reachedWrapUpRef = useRef(false);
   const applySession = useCallback(
     (next: SnadSessionPayload) => {
       setSession(next);
@@ -143,18 +128,6 @@ export function SnadDialogue({
     [session],
   );
 
-  const startedTrackedRef = useRef(false);
-  useEffect(() => {
-    if (!active || startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
-    trackDialogueStarted({ campaignSlug: SLUG, resumed: initialSession !== null });
-  }, [active, initialSession]);
-
-  const noteInteraction = useCallback(() => {
-    interactionStartedRef.current = true;
-    turnCountRef.current += 1;
-  }, []);
-
   useEffect(() => {
     if (!session || locale === session.locale) return;
     let cancelled = false;
@@ -184,7 +157,7 @@ export function SnadDialogue({
     const seeding = !completionsSeededRef.current;
     completionsSeededRef.current = true;
     let liveCompletion = false;
-    session.topics.forEach((topic, index) => {
+    session.topics.forEach((topic) => {
       if (
         topic.state !== "done" ||
         completedTopicsRef.current.has(topic.key)
@@ -193,42 +166,8 @@ export function SnadDialogue({
       }
       completedTopicsRef.current.add(topic.key);
       if (!seeding) liveCompletion = true;
-      trackTopicCompleted({
-        campaignSlug: SLUG,
-        topicIndex: index + 1,
-        topicKey: topic.key,
-      });
     });
     if (liveCompletion) setConfettiBurst((value) => value + 1);
-    const wrapping =
-      session.activeStep.kind === "wrap_up" ||
-      session.activeStep.kind === "completed";
-    if (wrapping && !reachedWrapUpRef.current) {
-      reachedWrapUpRef.current = true;
-      trackReachedWrapUp({ campaignSlug: SLUG });
-    }
-  }, [session]);
-
-  useEffect(() => {
-    const trackAbandonment = () => {
-      if (
-        !session ||
-        session.status === "completed" ||
-        !interactionStartedRef.current ||
-        endedTrackedRef.current
-      ) {
-        return;
-      }
-      endedTrackedRef.current = true;
-      trackDialogueCompleted({
-        campaignSlug: SLUG,
-        reason: "abandoned",
-        topicsDone: completedTopicsRef.current.size,
-        interactions: turnCountRef.current,
-      });
-    };
-    window.addEventListener("beforeunload", trackAbandonment);
-    return () => window.removeEventListener("beforeunload", trackAbandonment);
   }, [session]);
 
   const startSession = useCallback(async () => {
@@ -252,7 +191,6 @@ export function SnadDialogue({
       applySession(data.session);
     } catch {
       setError(dict.errorRetry.message);
-      trackErrorShown({ campaignSlug: SLUG, source: "start" });
     } finally {
       setSaving(false);
     }
@@ -261,7 +199,6 @@ export function SnadDialogue({
   const answerCurrentTopic = useCallback(
     async (answer: Record<string, unknown>) => {
       if (!session || session.activeStep.kind !== "topic" || saving) return;
-      noteInteraction();
       setSaving(true);
       setError(null);
       try {
@@ -286,12 +223,11 @@ export function SnadDialogue({
         applySession(data.session);
       } catch {
         setError(dict.errorRetry.message);
-        trackErrorShown({ campaignSlug: SLUG, source: "card" });
       } finally {
         setSaving(false);
       }
     },
-    [applySession, dict.errorRetry.message, noteInteraction, saving, session],
+    [applySession, dict.errorRetry.message, saving, session],
   );
 
   const amendReviewedAnswer = useCallback(
@@ -318,7 +254,6 @@ export function SnadDialogue({
         applySession(data.session);
       } catch {
         setError(dict.errorRetry.message);
-        trackErrorShown({ campaignSlug: SLUG, source: "card" });
       } finally {
         setSaving(false);
       }
@@ -338,18 +273,8 @@ export function SnadDialogue({
       const data = (await response.json()) as { session?: SnadSessionPayload };
       if (!response.ok || !data.session) throw new Error("complete_failed");
       applySession(data.session);
-      if (!endedTrackedRef.current) {
-        endedTrackedRef.current = true;
-        trackDialogueCompleted({
-          campaignSlug: SLUG,
-          reason: "natural",
-          topicsDone: completedTopicsRef.current.size,
-          interactions: turnCountRef.current,
-        });
-      }
     } catch {
       setError(dict.errorRetry.message);
-      trackErrorShown({ campaignSlug: SLUG, source: "end" });
     } finally {
       setSaving(false);
     }
@@ -541,10 +466,6 @@ export function SnadDialogue({
                     onHome={onHome}
                     onError={(message) => {
                       setError(message);
-                      trackErrorShown({
-                        campaignSlug: SLUG,
-                        source: "card",
-                      });
                     }}
                   />
                 </div>
@@ -563,11 +484,9 @@ export function SnadDialogue({
                   onboarding={onboarding}
                   saved={demographics}
                   onPicked={(canton) => {
-                    identifyCanton(canton);
                     setDemographics((current) => ({ ...current, canton }));
                   }}
                   onBegin={() => {
-                    trackOnboardingCompleted(SLUG);
                     void startSession();
                   }}
                 />
@@ -577,7 +496,6 @@ export function SnadDialogue({
                     <button
                       type="button"
                       onClick={() => {
-                        trackRetryClicked(SLUG);
                         void startSession();
                       }}
                       className="text-primary font-semibold underline underline-offset-2"
@@ -726,12 +644,6 @@ function ReadOnlyTopic({
               event={topic.event}
               answer={null}
               onAnswer={(result) => {
-                trackQuestionAnswered({
-                  campaignSlug: SLUG,
-                  theme: topic.event.theme ?? "",
-                  openerId: question.step.opener_id ?? null,
-                  kind: question.step.kind === "question" ? "mcq" : question.step.kind,
-                });
                 onAmend(question.step.question, stepValue(question.step, result));
               }}
               autoCommit

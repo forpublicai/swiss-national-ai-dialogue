@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/components/ui";
 
-import { trackLandingCtaClicked } from "../../analytics";
 import { SwissQuoteMap } from "../canton/SwissQuoteMap";
 import { SwissFAQ } from "./SwissFAQ";
 import { SwissFooter } from "./SwissFooter";
@@ -67,7 +66,6 @@ function CtaButton({
       type="button"
       data-testid={testId}
       onClick={() => {
-        trackLandingCtaClicked({ campaignSlug: slug, kind });
         onEnter();
       }}
       whileHover={{ scale: 1.02 }}

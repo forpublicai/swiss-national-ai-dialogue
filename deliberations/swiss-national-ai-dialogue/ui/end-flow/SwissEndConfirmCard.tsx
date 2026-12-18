@@ -5,10 +5,6 @@ import { Check, Link as LinkIcon } from "lucide-react";
 
 import { Button } from "@/components/ui";
 
-import {
-  trackArchetypeRevealed,
-  trackShareClicked,
-} from "../../analytics";
 
 import { WALL_AUTO_ADVANCE_MS } from "../cards/SwissContributionCard";
 import type { ArchetypeResult } from "../../server/archetype/compute";
@@ -168,7 +164,6 @@ export function SwissEndConfirmCard({
     <>
       <div className={displayStep === "demographics" ? "my-auto w-full" : "hidden"}>
         <SwissDemographicsScreen
-          slug={slug}
           questions={session?.wrapUpQuestions ?? []}
           initialAnswers={session?.wrapUpAnswers ?? {}}
           onPage={setDemographicsPage}
@@ -231,7 +226,6 @@ function SwissFinale({
   useEffect(() => {
     if (archetypeId && !revealedRef.current) {
       revealedRef.current = true;
-      trackArchetypeRevealed({ campaignSlug: slug, archetype: archetypeId });
     }
   }, [archetypeId, slug]);
 
@@ -239,7 +233,6 @@ function SwissFinale({
     const url = `${window.location.origin}${window.location.pathname}`;
     try {
       await navigator.clipboard.writeText(url);
-      trackShareClicked({ campaignSlug: slug, method: "clipboard" });
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {

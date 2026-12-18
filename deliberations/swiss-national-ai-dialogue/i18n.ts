@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react";
 
-import { identifyLanguage } from "./analytics";
 import type { LocalizedText, SnadOnboarding } from "./types";
 
 export {
@@ -122,7 +121,6 @@ export function setLocale(next: SwissLocale): void {
     // non-fatal — state still updates below.
   }
   if (changed) {
-    identifyLanguage(next);
     emit();
   }
 }

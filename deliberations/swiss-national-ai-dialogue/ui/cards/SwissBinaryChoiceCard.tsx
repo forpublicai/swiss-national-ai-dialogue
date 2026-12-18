@@ -1,13 +1,9 @@
 "use client";
 
-import { type CSSProperties, useEffect, useState, type ReactNode } from "react";
+import { type CSSProperties, useState, type ReactNode } from "react";
 
 import { cn } from "@/components/ui";
 
-import {
-  trackQuestionAnswered,
-  trackQuestionShown,
-} from "../../analytics";
 
 import type { CardRenderProps } from "../../types";
 import {
@@ -20,9 +16,7 @@ import { type BinaryPollCounts, binarySplit } from "./opener-poll-math";
 import { useOpenerPoll } from "./use-opener-poll";
 import { useSwissDict } from "../../i18n";
 
-const SLUG = "swiss-national-ai-dialogue";
 
-const shownFired = new Set<string>();
 
 export const SwissBinaryChoiceCard = ({
   event,
@@ -53,33 +47,12 @@ export const SwissBinaryChoiceCard = ({
   const locked = Boolean(readOnly) || resolved;
 
   const [picked, setPicked] = useState<"a" | "b" | null>(null);
-  const theme = event.theme?.trim() || "unknown";
-  const trackParams = {
-    campaignSlug: SLUG,
-    theme,
-    openerId: event.opener_id ?? null,
-    kind: "binary" as const,
-  };
 
-  useEffect(() => {
-    if (readOnly || resolved || shownFired.has(event.question)) return;
-    shownFired.add(event.question);
-    trackQuestionShown({
-      campaignSlug: SLUG,
-      theme,
-      openerId: event.opener_id ?? null,
-      kind: "binary",
-    });
-  }, [readOnly, resolved, event.question, event.opener_id, theme]);
 
   const pick = (side: "a" | "b") => {
     if (locked) return;
     setPicked(side);
     if (autoCommit) {
-      trackQuestionAnswered({
-        ...trackParams,
-        position: side === "a" ? 0 : 100,
-      });
       onAnswer({
         choice: side,
         choice_label: side === "a" ? event.option_a.label : event.option_b.label,
@@ -91,10 +64,6 @@ export const SwissBinaryChoiceCard = ({
     if (locked || picked === null) return;
     const choice_label =
       picked === "a" ? event.option_a.label : event.option_b.label;
-    trackQuestionAnswered({
-      ...trackParams,
-      position: picked === "a" ? 0 : 100,
-    });
     onAnswer({ choice: picked, choice_label });
   };
 

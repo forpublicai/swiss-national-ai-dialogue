@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { headers } from "next/headers";
 
-import { AmplitudeProvider } from "@/lib/analytics/AmplitudeProvider";
-import { getServerEnv } from "@/lib/env";
 import { VersionRefresher } from "@/lib/observability/VersionRefresher";
 import "./globals.css";
 
@@ -96,16 +93,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
-
-  // Runtime env injection. NEXT_PUBLIC_* vars in Next.js are
-  // string-replaced into the CLIENT BUNDLE at `next build` time, so any
-  // value provided only at pod-runtime (e.g. container env vars) never reaches the browser. The server
-  // render below IS at runtime, so `process.env.*` returns the live pod
-  // values — we serialize them into `window.__ENV__` for the client. The
-  // client code reads from there instead of `process.env.*` (see `lib/env.ts`).
-  const runtimeEnv = getServerEnv();
-
   return (
     <html
       lang="en"
@@ -117,26 +104,10 @@ export default async function RootLayout({
       className={`light ${commissioner.variable} ${merriweather.variable}`}
       style={{ colorScheme: "light" }}
     >
-      <head>
-        {/*
-          Browsers strip the `nonce` attribute from script tags after the CSP
-          check passes, which causes a hydration mismatch on every render
-          (server: nonce="abc"; client: nonce=""). suppressHydrationWarning is
-          React's documented escape hatch for exactly this case.
-        */}
-        <script
-          nonce={nonce}
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `window.__ENV__=${JSON.stringify(runtimeEnv)}`,
-          }}
-        />
-      </head>
       {/* min-h-svh, not -screen: on iOS `100vh` is the toolbars-MINIMIZED
           viewport, giving every page ~40px of scroll slack that lets
           otherwise-fitting pages scroll content under sticky chrome. */}
       <body className="bg-background text-foreground min-h-svh antialiased">
-        <AmplitudeProvider />
         <VersionRefresher />
         {children}
       </body>

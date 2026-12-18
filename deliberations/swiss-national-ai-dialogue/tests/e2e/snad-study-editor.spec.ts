@@ -52,12 +52,6 @@ function firstQuestionOf(session: Session): string {
   return first.question;
 }
 
-async function dismissCookieBanner(page: Page) {
-  const rejectCookies = page.getByRole("button", { name: "Reject all" });
-  await expect(rejectCookies).toBeVisible();
-  await rejectCookies.click();
-}
-
 async function completeOnboarding(page: Page) {
   await page.getByTestId("landing-cta").click();
   await page
@@ -129,7 +123,6 @@ test("an editor copy change goes live for NEW sessions only; in-flight sessions 
   const freshContext = await browser.newContext();
   const freshPage = await freshContext.newPage();
   await freshPage.goto("/swiss-national-ai-dialogue");
-  await dismissCookieBanner(freshPage);
   await completeOnboarding(freshPage);
   const freshSession = await getSession(freshPage.request);
   expect(firstQuestionOf(freshSession)).toBe(editedQuestion);

@@ -265,21 +265,6 @@ export interface SwissDict {
     legal: string; // copy before the terms link
     terms: string; // link text
   };
-  cookieConsent: {
-    title: string;
-    body: string;
-    acceptAll: string;
-    rejectAll: string;
-    customize: string;
-    save: string;
-    alwaysOn: string;
-    manage: string;
-    categories: {
-      necessary: { label: string; desc: string };
-      analytics: { label: string; desc: string };
-      marketing: { label: string; desc: string };
-    };
-  };
   errorRetry: { message: string; retry: string };
   quoteWall: { readMore: string; showLess: string };
 }
@@ -668,30 +653,6 @@ const en: SwissDict = {
     legal:
       "Your responses are anonymous and stored as research data. By taking part you agree to our",
     terms: "Terms of Use and Privacy Notice",
-  },
-  cookieConsent: {
-    title: "Your privacy choices",
-    body: "We use strictly necessary cookies to run this dialogue. With your consent we also use analytics cookies to understand how the dialogue is used and improve it. You can change your choice at any time.",
-    acceptAll: "Accept all",
-    rejectAll: "Reject all",
-    customize: "Customize",
-    save: "Save choices",
-    alwaysOn: "Always on",
-    manage: "Manage cookies",
-    categories: {
-      necessary: {
-        label: "Strictly necessary",
-        desc: "Required to run the dialogue: remembering your conversation and language. Always active.",
-      },
-      analytics: {
-        label: "Analytics",
-        desc: "Help us understand how the dialogue is used so we can improve it, including session replay.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Used to measure and target advertising about the dialogue.",
-      },
-    },
   },
   errorRetry: { message: "That didn't go through.", retry: "Try again" },
   quoteWall: { readMore: "Read the full quote", showLess: "Show less" },
@@ -1089,30 +1050,6 @@ const de: SwissDict = {
     legal:
       "Ihre Antworten sind anonym und werden als Forschungsdaten gespeichert. Mit der Teilnahme akzeptieren Sie unsere",
     terms: "Nutzungsbedingungen und Datenschutzhinweise",
-  },
-  cookieConsent: {
-    title: "Ihre Datenschutzeinstellungen",
-    body: "Wir verwenden unbedingt erforderliche Cookies, um diesen Dialog zu betreiben. Mit Ihrer Einwilligung nutzen wir zusätzlich Analyse-Cookies, um zu verstehen, wie der Dialog genutzt wird, und ihn zu verbessern. Sie können Ihre Wahl jederzeit ändern.",
-    acceptAll: "Alle akzeptieren",
-    rejectAll: "Alle ablehnen",
-    customize: "Anpassen",
-    save: "Auswahl speichern",
-    alwaysOn: "Immer aktiv",
-    manage: "Cookies verwalten",
-    categories: {
-      necessary: {
-        label: "Unbedingt erforderlich",
-        desc: "Notwendig für den Betrieb des Dialogs: speichert Ihr Gespräch und Ihre Sprache. Immer aktiv.",
-      },
-      analytics: {
-        label: "Analyse",
-        desc: "Hilft uns zu verstehen, wie der Dialog genutzt wird, damit wir ihn verbessern können, einschliesslich Sitzungsaufzeichnung.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Wird verwendet, um Werbung über den Dialog zu messen und auszurichten.",
-      },
-    },
   },
   errorRetry: {
     message: "Das hat leider nicht geklappt.",
@@ -1515,30 +1452,6 @@ const fr: SwissDict = {
       "Vos réponses sont anonymes et conservées comme données de recherche. En participant, vous acceptez nos",
     terms: "Conditions d'utilisation et l'avis de confidentialité",
   },
-  cookieConsent: {
-    title: "Vos choix de confidentialité",
-    body: "Nous utilisons des cookies strictement nécessaires pour faire fonctionner ce dialogue. Avec votre consentement, nous utilisons également des cookies d'analyse pour comprendre comment le dialogue est utilisé et l'améliorer. Vous pouvez modifier votre choix à tout moment.",
-    acceptAll: "Tout accepter",
-    rejectAll: "Tout refuser",
-    customize: "Personnaliser",
-    save: "Enregistrer les choix",
-    alwaysOn: "Toujours actifs",
-    manage: "Gérer les cookies",
-    categories: {
-      necessary: {
-        label: "Strictement nécessaires",
-        desc: "Nécessaires au fonctionnement du dialogue : mémorisent votre conversation et votre langue. Toujours actifs.",
-      },
-      analytics: {
-        label: "Analyse",
-        desc: "Nous aident à comprendre comment le dialogue est utilisé afin de l'améliorer, y compris l'enregistrement de session.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Utilisés pour mesurer et cibler la publicité concernant le dialogue.",
-      },
-    },
-  },
   errorRetry: { message: "Cela n'a pas fonctionné.", retry: "Réessayer" },
   quoteWall: { readMore: "Lire la citation complète", showLess: "Réduire" },
 };
@@ -1934,30 +1847,6 @@ const it: SwissDict = {
     legal:
       "Le tue risposte sono anonime e conservate come dati di ricerca. Partecipando, accetti le nostre",
     terms: "Condizioni d'uso e l'informativa sulla privacy",
-  },
-  cookieConsent: {
-    title: "Le tue scelte sulla privacy",
-    body: "Utilizziamo cookie strettamente necessari per far funzionare questo dialogo. Con il tuo consenso utilizziamo anche cookie di analisi per capire come viene utilizzato il dialogo e migliorarlo. Puoi modificare la tua scelta in qualsiasi momento.",
-    acceptAll: "Accetta tutti",
-    rejectAll: "Rifiuta tutti",
-    customize: "Personalizza",
-    save: "Salva le scelte",
-    alwaysOn: "Sempre attivi",
-    manage: "Gestisci i cookie",
-    categories: {
-      necessary: {
-        label: "Strettamente necessari",
-        desc: "Necessari per far funzionare il dialogo: memorizzano la conversazione e la lingua. Sempre attivi.",
-      },
-      analytics: {
-        label: "Analisi",
-        desc: "Ci aiutano a capire come viene utilizzato il dialogo per migliorarlo, inclusa la registrazione della sessione.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Utilizzati per misurare e indirizzare la pubblicità relativa al dialogo.",
-      },
-    },
   },
   errorRetry: { message: "Qualcosa non ha funzionato.", retry: "Riprova" },
   quoteWall: { readMore: "Leggi la citazione completa", showLess: "Mostra meno" },
@@ -2358,30 +2247,6 @@ const rm: SwissDict = {
     legal:
       "Vossas respostas èn anonimas e vegnan memorisadas sco datas da perscrutaziun. Cun la participaziun acceptais Vus noss",
     terms: "Cundiziuns d'utilisaziun e la Decleraziun da protecziun da datas",
-  },
-  cookieConsent: {
-    title: "Vossas tschernas da protecziun da datas",
-    body: "Nus utilisain cookies strictamain necessaris per far ir quest dialog. Cun Voss consentiment utilisain nus era cookies d'analisa per chapir co ch'il dialog vegn utilisà e per al meglierar. Vus pudais midar Vossa tscherna da tut temp.",
-    acceptAll: "Acceptar tut",
-    rejectAll: "Refusar tut",
-    customize: "Persunalisar",
-    save: "Memorisar las tschernas",
-    alwaysOn: "Adina activ",
-    manage: "Administrar ils cookies",
-    categories: {
-      necessary: {
-        label: "Strictamain necessari",
-        desc: "Necessari per far ir il dialog: memorisescha Vossa conversaziun e Vossa lingua. Adina activ.",
-      },
-      analytics: {
-        label: "Analisa",
-        desc: "Ans gida a chapir co ch'il dialog vegn utilisà per ch'i pudian al meglierar, inclus la registraziun da la sesida.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Vegn utilisà per mesirar e drizzar reclama davart il dialog.",
-      },
-    },
   },
   errorRetry: { message: "Quai n'ha betg funcziunà.", retry: "Empruvar danovamain" },
   quoteWall: { readMore: "Leger la citaziun cumplaina", showLess: "Mussar main" },

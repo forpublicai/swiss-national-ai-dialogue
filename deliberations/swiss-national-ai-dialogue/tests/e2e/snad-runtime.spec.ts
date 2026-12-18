@@ -101,22 +101,6 @@ async function resolveTopic(
   return response;
 }
 
-const REJECT_ALL_BY_LOCALE: Record<Locale, string> = {
-  en: "Reject all",
-  de: "Alle ablehnen",
-  fr: "Tout refuser",
-  it: "Rifiuta tutti",
-  rm: "Refusar tut",
-};
-
-async function dismissCookieBanner(page: Page, locale: Locale = "en") {
-  const rejectCookies = page.getByRole("button", {
-    name: REJECT_ALL_BY_LOCALE[locale],
-  });
-  await expect(rejectCookies).toBeVisible();
-  await rejectCookies.click();
-}
-
 async function enterDialogue(page: Page) {
   await page.getByTestId("landing-cta").click();
 }
@@ -297,7 +281,6 @@ for (const locale of ["de", "fr", "it", "en", "rm"] as const) {
     await page.goto(`/swiss-national-ai-dialogue?lang=${locale}`);
 
     // The banner overlays the landing and would intercept the CTA tap.
-    await dismissCookieBanner(page, locale);
     await enterDialogue(page);
     await skipTopicIntroIfShown(page);
     await expect(
@@ -352,7 +335,6 @@ test("never renders the retired language screen on a fresh visit or hard reload"
     ),
   ).toBe(false);
 
-  await dismissCookieBanner(page);
   await completeOnboarding(page);
   await expect(
     page.getByRole("button", { name: "Daily life" }).first(),
@@ -382,7 +364,6 @@ test("submits a ranking through the participant flow and proceeds to the next qu
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/swiss-national-ai-dialogue");
-  await dismissCookieBanner(page);
   await completeOnboarding(page);
 
   let session = await getSession(page.request);
@@ -451,7 +432,6 @@ test("stories arrows step forward and back, on mobile too", async ({
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/swiss-national-ai-dialogue?lang=en");
-  await dismissCookieBanner(page);
   await enterDialogue(page);
   await skipTopicIntroIfShown(page);
   await answerVisibleStep(page, first, { skipHold: false });
@@ -513,7 +493,6 @@ test("a question skipped in a done topic can be completed by paging back into it
   expect(resolved.ok(), await resolved.text()).toBe(true);
 
   await page.goto("/swiss-national-ai-dialogue?lang=en");
-  await dismissCookieBanner(page);
   await enterDialogue(page);
 
   await page.getByTestId("snad-section-menu").click();
@@ -554,7 +533,6 @@ test("the wordmark returns to the landing and the CTA resumes in place", async (
     throw new Error("expected an authored first step");
   }
   await page.goto("/swiss-national-ai-dialogue?lang=en");
-  await dismissCookieBanner(page);
   await enterDialogue(page);
   await skipTopicIntroIfShown(page);
   await expectQuestionVisible(page, first.question);
@@ -586,7 +564,6 @@ test("a reload resumes mid-topic at the question in progress", async ({
   const steps = session.activeStep.event.steps;
 
   await page.goto("/swiss-national-ai-dialogue");
-  await dismissCookieBanner(page);
   await enterDialogue(page);
   await skipTopicIntroIfShown(page);
 
@@ -860,7 +837,6 @@ test("a topic answered through the UI reports per-question times in /admin", asy
   ).length;
 
   await page.goto("/swiss-national-ai-dialogue?lang=en");
-  await dismissCookieBanner(page);
   await enterDialogue(page);
   await answerTopicThroughUi(page, session);
 

@@ -1,6 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
 
-import type { ConsentPrefs } from "@/lib/analytics/cookies";
 
 export type SnadLocale = "en" | "de" | "fr" | "it" | "rm";
 
@@ -228,10 +227,6 @@ export type LandingHeroProps = {
 
 export type LandingFooterProps = { name: string };
 export type FAQProps = { campaignName: string };
-export type CookieConsentBannerProps = {
-  onDecision: (prefs: ConsentPrefs) => void;
-};
-
 export type EndConfirmCardProps = {
   event: {
     type: "awaiting_end_confirmation";

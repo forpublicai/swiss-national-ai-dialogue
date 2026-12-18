@@ -5,10 +5,6 @@ import { Check } from "lucide-react";
 
 import { cn, Textarea } from "@/components/ui";
 
-import {
-  trackQuestionAnswered,
-  trackQuestionShown,
-} from "../../analytics";
 import { MCQ_OTHER_SENTINEL } from "../../types";
 
 import type { AwaitingEventOf, CardRenderProps } from "../../types";
@@ -36,10 +32,8 @@ type StructuredAnswer = {
 };
 type AnswerValue = string | string[] | StructuredAnswer;
 
-const SLUG = "swiss-national-ai-dialogue";
 
 // shown-event dedupe across remounts, same pattern as the other opener cards.
-const shownFired = new Set<string>();
 
 export const SwissUserQuestionCard = ({
   event,
@@ -83,34 +77,9 @@ export const SwissUserQuestionCard = ({
     pollArm,
   );
 
-  const theme = event.theme?.trim() || "unknown";
-  const openerQuestionText = openerQuestion?.question;
-  useEffect(() => {
-    if (
-      readOnly ||
-      submitted !== null ||
-      !openerQuestionText ||
-      shownFired.has(openerQuestionText)
-    ) {
-      return;
-    }
-    shownFired.add(openerQuestionText);
-    trackQuestionShown({
-      campaignSlug: SLUG,
-      theme,
-      openerId: event.opener_id ?? null,
-      kind: "mcq",
-    });
-  }, [readOnly, submitted, openerQuestionText, event.opener_id, theme]);
 
   const submitAnswers = (answers: Record<string, AnswerValue>) => {
     if (openerQuestion) {
-      trackQuestionAnswered({
-        campaignSlug: SLUG,
-        theme,
-        openerId: event.opener_id ?? null,
-        kind: "mcq",
-      });
     }
     onAnswer({ answers });
   };
