@@ -3,14 +3,13 @@
  *
  * Direction: the International Typographic Style (Swiss Style) — grid, grotesque
  * type, disciplined whitespace, and Swiss red as a PRECISE accent. The surface
- * is a clean paper-white page with flat fields: no gradients, no soft
- * shadows. Structure comes from hairline neutral borders and solid colour
+ * matches publicai.ch: a plain white page with flat fields, no gradients, no
+ * soft shadows. Structure comes from hairline neutral borders and solid colour
  * blocks, the way a printed Swiss poster does it.
  *
  * Palette (3, held with discipline):
- *   paper  #F6F6F6  the page ground — one flat field
- *   white  #FFFFFF  interactive surfaces (option boxes, reveal panels) — via --card
- *   ink    #111111  body text — near-black
+ *   white  #FFFFFF  the page ground and interactive surfaces, as on publicai.ch
+ *   ink    #141418  body text — publicai.ch's near-black
  *   red    #E42A11  the single accent (Public AI's text-safe brand red; #EF3C24 for decoration) — selected states, CTAs, the poster field
  *   (plus one quiet alpine slate #3A4654 for links / secondary)
  *
@@ -23,36 +22,36 @@
 .root[data-theme-root] {
   color-scheme: light;
 
-  /* Brand type — the Public AI pairing: NB International Pro CG (the official
-     Public AI face, highway-signage lineage) for the wordmark + display
-     headlines, Public Sans as the workhorse for body and UI. Self-hosted via
+  /* Brand type, as on publicai.ch: Public Sans for headlines, body and UI.
+     NB International Pro CG stays only on the wordmark. Self-hosted via
      next/font (the CSP blocks the Google @import). */
   --theme-font-sans: var(--font-snad-sans), system-ui, -apple-system, "Segoe UI",
     Roboto, sans-serif;
-  --theme-font-display: var(--font-snad-display), var(--font-snad-sans),
+  --theme-font-display: var(--font-snad-sans), system-ui, sans-serif;
+  --theme-font-brand: var(--font-snad-display), var(--font-snad-sans),
     system-ui, sans-serif;
   --theme-font-serif: var(--font-snad-sans), system-ui, sans-serif;
 
   /*
    * The whole surface — landing hero, onboarding, and chat — is one flat
-   * paper-white field (ink on paper), painted by HeroContainer; red stays an
+   * white field (ink on white), painted by HeroContainer; red stays an
    * accent (--hero-foreground carries card questions and opener leads).
    */
-  --hero-background: #f6f6f6;
-  --hero-foreground: #111111;
+  --hero-background: #ffffff;
+  --hero-foreground: #141418;
   --hero-text-shadow: none;
   --hero-heading-weight: 700;
   /* Flat design: hairline neutral borders instead of shadows. */
   --hero-card-shadow: none;
-  --hero-card-border: rgba(17, 17, 17, 0.16);
+  --hero-card-border: rgba(20, 20, 24, 0.16);
 
-  /* Paper ground; interactive surfaces (bg-card) lift off it in white. */
-  --background: #f6f6f6;
-  --foreground: #111111;
+  /* White ground like publicai.ch; cards are marked by their hairline border. */
+  --background: #ffffff;
+  --foreground: #141418;
   --card: #ffffff;
-  --card-foreground: #111111;
+  --card-foreground: #141418;
   --popover: #ffffff;
-  --popover-foreground: #111111;
+  --popover-foreground: #141418;
 
   /* Swiss red — the single brand accent. Confident as a flat fill: selected
      options, CTAs, the poster field, the poll panels' red edge. */
@@ -67,10 +66,10 @@
   --accent-icon: var(--secondary);
 
   /* Flat neutral greys — no warm tint anywhere. */
-  --muted: #f2f2f2;
-  --muted-foreground: #6b6b6b;
+  --muted: #f5f5f5;
+  --muted-foreground: #55555f;
   --accent: #f5f5f5;
-  --accent-foreground: #111111;
+  --accent-foreground: #141418;
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #ffffff;
@@ -78,8 +77,8 @@
   --success-foreground: oklch(0.985 0 0);
 
   /* Hairline borders — the ITS rule, neutral grey. */
-  --border: rgba(17, 17, 17, 0.16);
-  --input: rgba(17, 17, 17, 0.25);
+  --border: rgba(20, 20, 24, 0.16);
+  --input: rgba(20, 20, 24, 0.25);
 
   /* Tool cards stay flat: rounded corners, no shadow — surfaces are marked by
      the white fill + hairline border, never by elevation. */

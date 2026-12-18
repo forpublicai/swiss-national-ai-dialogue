@@ -9,13 +9,13 @@ export function SwissWordmark({
     <span className={`flex flex-col gap-[3px] leading-none ${className ?? ""}`}>
       <span
         className="text-muted-foreground text-[10px] font-semibold uppercase leading-none tracking-[0.22em]"
-        style={{ fontFamily: "var(--theme-font-display)" }}
+        style={{ fontFamily: "var(--theme-font-brand)" }}
       >
         Swiss National
       </span>
       <span
         className="text-foreground flex items-center text-[1.05rem] font-bold lowercase leading-none tracking-tight sm:text-[1.15rem]"
-        style={{ fontFamily: "var(--theme-font-display)" }}
+        style={{ fontFamily: "var(--theme-font-brand)" }}
       >
         ai
         <span
