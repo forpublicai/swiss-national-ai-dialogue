@@ -15,6 +15,13 @@
       "when": 1797561884583,
       "tag": "0001_practice_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797573714864,
+      "tag": "0002_drop_practice",
+      "breakpoints": true
     }
   ]
 }

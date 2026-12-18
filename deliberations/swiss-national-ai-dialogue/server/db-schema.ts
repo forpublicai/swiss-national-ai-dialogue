@@ -53,7 +53,6 @@ export const snadSessions = snadSchema.table(
       .notNull()
       .default("active"),
     archetype: text("archetype"),
-    practice: boolean("practice").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
