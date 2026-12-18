@@ -2,6 +2,12 @@ import type { AdminSurface } from "./shared";
 
 const EXPORTS = [
   {
+    kind: "all",
+    label: "Everything (zip)",
+    detail:
+      "All four CSVs plus the questionnaire versions. Sessions carry the version id and whether an email was left.",
+  },
+  {
     kind: "sessions",
     label: "Sessions",
     detail: "One row per participant: status, canton, language, NPS, timings.",
@@ -30,7 +36,7 @@ export function ExportSection({ surface }: { surface: AdminSurface }) {
     surface === "partner" ? "/api/partner/snad/export" : "/api/admin/snad/export";
   return (
     <div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {EXPORTS.map((entry) => (
           <a
             key={entry.kind}

@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:22.24.0-alpine AS base
 
 FROM base AS deps
 RUN apk add --no-cache libc6-compat
@@ -27,6 +27,8 @@ COPY --from=builder /app/public ./public
 RUN mkdir .next && chown nextjs:nodejs .next
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 USER nextjs
 EXPOSE 3000

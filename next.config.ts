@@ -3,13 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  // The dev-tools badge floats at the viewport's bottom-left, where it sits
-  // on top of SNAD's mobile back arrow and intercepts its clicks in e2e runs.
   devIndicators: false,
-  // Expose the build-time deployment id (Dockerfile ARG NEXT_DEPLOYMENT_ID) to
-  // the client bundle so VersionRefresher can compare the id it was built with
-  // against the id the live server reports. Undefined in dev — the client then
-  // skips the check entirely.
   env: { NEXT_PUBLIC_DEPLOYMENT_ID: process.env.NEXT_DEPLOYMENT_ID },
   outputFileTracingIncludes: {
     "/*": ["./drizzle/**/*", "./deliberations/**/*"],

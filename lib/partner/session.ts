@@ -1,21 +1,5 @@
 import crypto from "crypto";
 
-// Pure session-token + password primitives for the /partner surface, kept
-// free of next/headers so they're directly unit-testable. The cookie /
-// request plumbing lives in lib/partner/auth.ts.
-//
-// Token format: base64url(JSON{slug, exp, keyId?, keyName?}) + "." +
-// base64url(HMAC-SHA256). The slug claim in a verified token — never anything
-// client-supplied — is the authoritative scope for every /partner page and
-// /api/partner route. keyId/keyName identify the named access key that
-// authenticated: keyId is re-checked against the DB per request so a revoked
-// key is locked out of live sessions immediately, and keyName is available
-// for display. Both are opaque strings here — the DB-backed key model lives
-// in the SNAD slice, and every live partner session carries a key (the old
-// shared-password credential was removed). The fields stay optional so a
-// pre-existing keyless cookie still parses — and is then rejected by the
-// slice's per-request key check.
-
 export const PARTNER_SESSION_COOKIE = "partner_session";
 export const PARTNER_SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 

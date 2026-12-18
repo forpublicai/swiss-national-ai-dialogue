@@ -11,22 +11,8 @@ import type { SnadChatTurn } from "@/deliberations/swiss-national-ai-dialogue/ty
 
 import type { Scenario } from "./fixtures";
 
-// ── Prompt packs: what a run is measuring ───────────────────────────────────
-// `production` calls the live prompt builders, so a plain run scores whatever
-// is currently in git. To try a change, edit `candidate` below (it starts as a
-// copy of production), then compare the two in one sweep:
-//
-//   pnpm eval:interviews --packs=production,candidate
-//
-// Keep the candidate edits uncommitted, or fold them into production once they
-// win. A pack has three seams because the turn has three prompts: the capture
-// pass's system prompt, its user turn, and the reply pass's system prompt, plus
-// the per-turn director note appended to the reply pass's messages.
-
 export type TurnContext = {
   scenario: Scenario;
-  // The stored exchange, the participant's latest message last. For "closing"
-  // this includes the kickoff as its first turn, exactly as the chat row does.
   messages: SnadChatTurn[];
   // The contribution before this turn's capture pass.
   currentDraft: string | null;
@@ -89,12 +75,6 @@ export const production: PromptPack = {
     ),
 };
 
-// Your work-in-progress arm. Override any of the four seams; everything you do
-// not override behaves exactly like production. For example, to try a different
-// hand-back:
-//
-//   director: (context) =>
-//     production.director(context).replace("Do not begin with \"Thank you\".", ""),
 export const candidate: PromptPack = {
   ...production,
   name: "candidate",

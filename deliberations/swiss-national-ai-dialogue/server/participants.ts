@@ -79,7 +79,7 @@ export type ParticipantListing = {
   totalSessions: number;
 };
 
-const PARTICIPANT_LIST_CAP = 1000;
+const PARTICIPANT_LIST_CAP = 5000;
 
 const IDLE_GAP_CAP_MS = 30 * 60 * 1000;
 

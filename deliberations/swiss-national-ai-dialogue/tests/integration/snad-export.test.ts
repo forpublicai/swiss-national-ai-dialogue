@@ -11,6 +11,7 @@ process.env.DATABASE_URL ??=
 
 import path from "node:path";
 
+import { strFromU8, unzipSync } from "fflate";
 import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import type { Pool } from "pg";
@@ -31,6 +32,7 @@ import {
 } from "@/deliberations/swiss-national-ai-dialogue/server/db-schema";
 import {
   answersCsv,
+  bundleZip,
   chatsCsv,
   quotesCsv,
   sessionsCsv,
@@ -195,6 +197,80 @@ describe("sessionsCsv", () => {
       nps: "7",
       nps_comment: "ok",
     });
+  });
+
+  it("flags who left an email without exporting the address", async () => {
+    const withEmail = await seedAnsweredSessionWithWrapUpAndEmail();
+    const without = await seedSession("BE");
+
+    const csv = await sessionsCsv();
+
+    const rows = records(csv);
+    expect(
+      rows.find((row) => row.session_id === withEmail.sessionId),
+    ).toMatchObject({ left_email: "true" });
+    expect(rows.find((row) => row.session_id === without)).toMatchObject({
+      left_email: "false",
+    });
+    expect(csv).not.toContain("private@example.com");
+  });
+
+  it("carries the study version each session was pinned to", async () => {
+    const sessionId = await seedSession("ZH");
+    const [{ studyVersionId }] = await db
+      .select({ studyVersionId: snadSessions.studyVersionId })
+      .from(snadSessions)
+      .where(sql`${snadSessions.id} = ${sessionId}`);
+
+    const rows = records(await sessionsCsv());
+
+    expect(rows.find((row) => row.session_id === sessionId)).toMatchObject({
+      study_version_id: studyVersionId,
+    });
+  });
+});
+
+describe("bundleZip", () => {
+  it("holds the four csvs and the definition of each version in use", async () => {
+    const seeded = await seedAnsweredSessionWithWrapUpAndEmail();
+
+    const files = unzipSync(await bundleZip());
+
+    expect(Object.keys(files)).toEqual(
+      expect.arrayContaining([
+        "README.txt",
+        "sessions.csv",
+        "answers.csv",
+        "chats.csv",
+        "quotes.csv",
+        "study-versions/index.json",
+      ]),
+    );
+    expect(strFromU8(files["sessions.csv"]!)).toContain(seeded.sessionId);
+    const definitions = Object.keys(files).filter((name) =>
+      name.startsWith("study-versions/2"),
+    );
+    expect(definitions).toHaveLength(1);
+    expect(JSON.parse(strFromU8(files[definitions[0]!]!))).toHaveProperty(
+      "topics",
+    );
+    expect(strFromU8(files["answers.csv"]!)).not.toContain(
+      "private@example.com",
+    );
+  });
+
+  it("is served by the route as a zip attachment", async () => {
+    await seedSession();
+
+    const res = await exportRoutes("admin").GET(
+      new Request("http://localhost/api/admin/snad/export/all"),
+      { params: Promise.resolve({ kind: "all" }) },
+    );
+
+    expect(res.headers.get("content-type")).toBe("application/zip");
+    expect(res.headers.get("content-disposition")).toMatch(
+      /^attachment; filename="snad-all-\d{4}-\d{2}-\d{2}\.zip"$/,
+    );
   });
 });
 

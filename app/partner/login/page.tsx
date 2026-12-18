@@ -7,8 +7,6 @@ import { LoginForm } from "./_components/LoginForm";
 export const dynamic = "force-dynamic";
 
 export default async function PartnerLoginPage() {
-  // Already signed in with a live session → straight to the dashboard. A
-  // revoked-key session falls through to the form (no redirect loop).
   if (await hasActivePartnerSession()) redirect("/partner");
 
   return (
