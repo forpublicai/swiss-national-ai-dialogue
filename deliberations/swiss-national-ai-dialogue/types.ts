@@ -223,10 +223,10 @@ export type LandingHeroProps = {
   inInterview?: boolean;
   onHome?: () => void;
   headerExtra?: ReactNode;
-  notice?: ReactNode;
 };
 
 export type LandingFooterProps = { name: string };
+export type FAQProps = { campaignName: string };
 export type EndConfirmCardProps = {
   event: {
     type: "awaiting_end_confirmation";

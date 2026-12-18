@@ -56,9 +56,7 @@ export function SwissTerms() {
 
       <p className="border-primary bg-primary/5 text-foreground mt-8 rounded-md border-l-4 p-4 text-sm leading-relaxed lg:text-base">
         This site sets no tracking cookies and runs no analytics or advertising
-        trackers. Its one cookie keeps your place in the dialogue. Round 1 is
-        closed: what you enter now is saved, but it is not analysed or
-        published.
+        trackers. Its one cookie keeps your place in the dialogue.
       </p>
 
       <div className="mt-10">
@@ -69,10 +67,9 @@ export function SwissTerms() {
             it processes. You can reach us at <Email />.
           </P>
           <P>
-            The site shows the results of round 1 of the Swiss National AI
-            Dialogue (23 July to 23 October 2026) and lets you try the dialogue
-            while round 2 is being prepared. Data from round 1 is not stored on
-            this site.
+            The site runs the Swiss National AI Dialogue and shows the results
+            of its first round (23 July to 23 October 2026). Data from round 1
+            is not stored on this site.
           </P>
         </Section>
 
@@ -111,11 +108,14 @@ export function SwissTerms() {
             <li>when each answer was given.</li>
           </List>
           <P>
-            We use this data only to run the dialogue and keep it secure. We
-            don’t sell it, use it for advertising or share it with anyone except
-            the providers below. We keep it only as long as these purposes
-            require, then delete it. If you leave your email, we use it only to
-            tell you about round 2 of the dialogue.
+            We use this data to run the dialogue, keep it secure, and analyse
+            what people across Switzerland think about AI. We publish results
+            only in aggregate or as short anonymous quotes, shown with your
+            canton but never with your email. We don’t sell your data, use it
+            for advertising or share it with anyone except the providers below.
+            We keep it only as long as these purposes require, then delete it.
+            If you leave your email, we use it only to tell you about the
+            dialogue and its results.
           </P>
         </Section>
 

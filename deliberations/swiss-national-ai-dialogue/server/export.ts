@@ -41,7 +41,6 @@ export async function sessionsCsv(): Promise<string> {
       .select({
         id: snadSessions.id,
         studyVersionId: snadSessions.studyVersionId,
-        practice: snadSessions.practice,
       })
       .from(snadSessions),
     db
@@ -54,9 +53,6 @@ export async function sessionsCsv(): Promise<string> {
   ]);
   const versionBySession = new Map(
     versionRows.map((row) => [row.id, row.studyVersionId]),
-  );
-  const practiceSessions = new Set(
-    versionRows.filter((row) => row.practice).map((row) => row.id),
   );
   const leftEmail = new Set(
     emailRows
@@ -89,7 +85,6 @@ export async function sessionsCsv(): Promise<string> {
       "other_chat_count",
       "study_version_id",
       "left_email",
-      "practice",
     ],
     ...participants.map((participant) => [
       participant.id,
@@ -113,7 +108,6 @@ export async function sessionsCsv(): Promise<string> {
       String(participant.otherChatCount),
       versionBySession.get(participant.id) ?? "",
       String(leftEmail.has(participant.id)),
-      String(practiceSessions.has(participant.id)),
     ]),
   ]);
 }
@@ -349,10 +343,8 @@ const BUNDLE_README = `SNAD data bundle
 sessions.csv   One row per participant. study_version_id joins to
                study-versions/ (the file name ends in the first 8 characters of
                the id). left_email is true when the participant gave an email;
-               the address itself is never exported. practice is true for
-               sessions started while the dialogue ran as a practice run
-               (DIALOGUE_PRACTICE_MODE); leave them out of any analysis.
-answers.csv   One row per question answered. answer_json is the raw answer:
+               the address itself is never exported.
+answers.csv    One row per question answered. answer_json is the raw answer:
                {"nps": n, "comment"?}, {"text"} for the suggested next
                question, otherwise the card's own shape. skipped marks skips.
 chats.csv      Closing-interview and "Other..." conversations, one row per

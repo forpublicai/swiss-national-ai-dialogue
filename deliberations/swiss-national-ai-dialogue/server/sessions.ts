@@ -432,10 +432,6 @@ export async function loadOwnedSession(): Promise<{
   };
 }
 
-export function isPracticeMode(): boolean {
-  return process.env.DIALOGUE_PRACTICE_MODE === "true";
-}
-
 export async function createOrResumeSession(input: {
   locale: SnadLocale;
   canton: string | null;
@@ -454,7 +450,6 @@ export async function createOrResumeSession(input: {
     locale: input.locale,
     startLocale: input.locale,
     canton: input.canton,
-    practice: isPracticeMode(),
   });
   await writeSnadSessionCookie(id);
   return hydrateSession(id);

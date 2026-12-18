@@ -3,9 +3,16 @@
 import { useEffect, useState } from "react";
 
 import { SnadDialogue } from "./conversation/SnadDialogue";
+import { SnadLanding } from "./landing/SnadLanding";
 import { SwissDevPanel } from "./landing/SwissDevPanel";
-import { SnadResults } from "./results/SnadResults";
-import type { SnadOnboarding, SnadSessionPayload } from "../types";
+import type {
+  SnadOnboarding,
+  SnadSessionPayload,
+  SnadWallEntry,
+} from "../types";
+
+const SLUG = "swiss-national-ai-dialogue";
+const NAME = "Swiss National AI Dialogue";
 
 const VIEW_PARAM = "view";
 const DIALOGUE_VIEW = "dialogue";
@@ -27,31 +34,28 @@ function locationWantsDialogue(): boolean {
 export function SnadRoot({
   initialView,
   initialSession,
-  practice,
+  participantCount,
+  cantonCounts,
+  quotes,
   onboarding,
 }: {
   initialView: "landing" | "dialogue";
   initialSession: SnadSessionPayload | null;
-  practice: boolean;
+  participantCount: number;
+  cantonCounts: { canton: string; count: number }[];
+  quotes: SnadWallEntry[];
   onboarding: SnadOnboarding;
 }) {
   const [view, setView] = useState<"landing" | "dialogue">(initialView);
+  const [session, setSession] = useState(initialSession);
   const showLanding = view === "landing";
 
   const enterDialogue = () => {
-    window.history.pushState(
-      window.history.state,
-      "",
-      urlWithDialogueView(true),
-    );
+    window.history.pushState(window.history.state, "", urlWithDialogueView(true));
     setView("dialogue");
   };
   const goHome = () => {
-    window.history.pushState(
-      window.history.state,
-      "",
-      urlWithDialogueView(false),
-    );
+    window.history.pushState(window.history.state, "", urlWithDialogueView(false));
     setView("landing");
   };
 
@@ -81,15 +85,24 @@ export function SnadRoot({
   return (
     <>
       <main className={showLanding ? undefined : "hidden"}>
-        <SnadResults onEnter={enterDialogue} />
+        <SnadLanding
+          slug={SLUG}
+          name={NAME}
+          session={session}
+          participantCount={participantCount}
+          cantonCounts={cantonCounts}
+          quotes={quotes}
+          onEnter={enterDialogue}
+        />
       </main>
       <div className={showLanding ? "hidden" : "contents"}>
         <SnadDialogue
           initialSession={initialSession}
-          practice={practice}
+          participantCount={participantCount}
           onboarding={onboarding}
           active={!showLanding}
           onHome={goHome}
+          onSessionUpdate={setSession}
         />
       </div>
       {process.env.NODE_ENV !== "production" && <SwissDevPanel />}

@@ -5,6 +5,7 @@ import type { LocalizedText, SnadOnboarding } from "./types";
 export {
   STRINGS,
   TOPIC_INTROS,
+  type FaqEntry,
   type SwissDict,
   type SwissLocale,
   type TopicIntroCopy,

@@ -1,0 +1,1 @@
+ALTER TABLE "snad"."sessions" DROP COLUMN "practice";
