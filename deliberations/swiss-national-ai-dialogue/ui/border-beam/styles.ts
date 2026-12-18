@@ -138,18 +138,18 @@ export const themeColors: Record<'dark' | 'light', ThemeColors> = {
 const colorPalettes = {
   swiss: {
     border: [
-      { color: 'rgb(192, 31, 38)', pos: '33% -7.4%', size: '70px 40px' },
+      { color: 'rgb(239, 60, 36)', pos: '33% -7.4%', size: '70px 40px' },
       { color: 'rgb(74, 90, 108)', pos: '12% -5%', size: '60px 35px' },
-      { color: 'rgb(214, 54, 60)', pos: '2.1% 68.3%', size: '40px 70px' },
+      { color: 'rgb(242, 90, 68)', pos: '2.1% 68.3%', size: '40px 70px' },
       { color: 'rgb(58, 70, 84)', pos: '2.1% 68.3%', size: '20px 35px' },
-      { color: 'rgb(192, 31, 38)', pos: '74.4% 100%', size: '180px 32px' },
+      { color: 'rgb(239, 60, 36)', pos: '74.4% 100%', size: '180px 32px' },
       { color: 'rgb(90, 106, 128)', pos: '55% 100%', size: '85px 26px' },
-      { color: 'rgb(214, 54, 60)', pos: '93.9% 0%', size: '74px 32px' },
+      { color: 'rgb(242, 90, 68)', pos: '93.9% 0%', size: '74px 32px' },
       { color: 'rgb(58, 70, 84)', pos: '100% 27.1%', size: '26px 42px' },
-      { color: 'rgb(168, 27, 34)', pos: '100% 27.1%', size: '52px 48px' },
+      { color: 'rgb(196, 39, 16)', pos: '100% 27.1%', size: '52px 48px' },
     ],
-    spike: { primary: 'rgb(214, 54, 60)', secondary: 'rgba(120, 150, 185, 0.98)' },
-    spikeLt: { primary: 'rgb(192, 31, 38)', secondary: 'rgb(74, 90, 108)' },
+    spike: { primary: 'rgb(242, 90, 68)', secondary: 'rgba(120, 150, 185, 0.98)' },
+    spikeLt: { primary: 'rgb(239, 60, 36)', secondary: 'rgb(74, 90, 108)' },
   },
   colorful: {
     border: [
@@ -219,23 +219,23 @@ const colorPalettes = {
 const smallColorPalettes = {
   swiss: {
     border: [
-      { color: 'rgb(192, 31, 38)', pos: '2% 68%', size: '9px 18px' },
+      { color: 'rgb(239, 60, 36)', pos: '2% 68%', size: '9px 18px' },
       { color: 'rgb(58, 70, 84)', pos: '2% 68%', size: '4px 8px' },
-      { color: 'rgb(214, 54, 60)', pos: '72% -3%', size: '59px 9px' },
+      { color: 'rgb(242, 90, 68)', pos: '72% -3%', size: '59px 9px' },
       { color: 'rgb(74, 90, 108)', pos: '74% 100%', size: '42px 7px' },
-      { color: 'rgb(192, 31, 38)', pos: '100% 27%', size: '10px 17px' },
+      { color: 'rgb(239, 60, 36)', pos: '100% 27%', size: '10px 17px' },
       { color: 'rgb(90, 106, 128)', pos: '100% 27%', size: '10px 18px' },
-      { color: 'rgb(168, 27, 34)', pos: '100% 27%', size: '5px 10px' },
+      { color: 'rgb(196, 39, 16)', pos: '100% 27%', size: '5px 10px' },
       { color: 'rgb(58, 70, 84)', pos: '100% 27%', size: '11px 12px' },
     ],
     inner: [
-      { color: 'rgba(192, 31, 38, 0.5)', pos: '2% 68%', size: '9px 18px' },
+      { color: 'rgba(239, 60, 36, 0.5)', pos: '2% 68%', size: '9px 18px' },
       { color: 'rgba(58, 70, 84, 0.45)', pos: '2% 68%', size: '4px 8px' },
-      { color: 'rgba(214, 54, 60, 0.35)', pos: '72% -3%', size: '59px 9px' },
+      { color: 'rgba(242, 90, 68, 0.35)', pos: '72% -3%', size: '59px 9px' },
       { color: 'rgba(74, 90, 108, 0.35)', pos: '74% 100%', size: '42px 7px' },
-      { color: 'rgba(192, 31, 38, 0.3)', pos: '100% 27%', size: '10px 17px' },
+      { color: 'rgba(239, 60, 36, 0.3)', pos: '100% 27%', size: '10px 17px' },
       { color: 'rgba(90, 106, 128, 0.4)', pos: '100% 27%', size: '10px 18px' },
-      { color: 'rgba(168, 27, 34, 0.3)', pos: '100% 27%', size: '5px 10px' },
+      { color: 'rgba(196, 39, 16, 0.3)', pos: '100% 27%', size: '5px 10px' },
       { color: 'rgba(58, 70, 84, 0.3)', pos: '100% 27%', size: '11px 12px' },
     ],
   },
@@ -374,26 +374,26 @@ function getSpikeColors(colorVariant: BorderBeamColorVariant, isDark: boolean) {
 const lineColorPalettes = {
   swiss: {
     dark: [
-      { color: 'rgb(214, 54, 60)', sizeW: 36, sizeH: 36, offsetX: 0, offsetY: 2 },
+      { color: 'rgb(242, 90, 68)', sizeW: 36, sizeH: 36, offsetX: 0, offsetY: 2 },
       { color: 'rgb(120, 150, 185)', sizeW: 30, sizeH: 32, offsetX: 39, offsetY: 0 },
-      { color: 'rgb(232, 72, 80)', sizeW: 33, sizeH: 28, offsetX: -36, offsetY: 2 },
+      { color: 'rgb(246, 112, 94)', sizeW: 33, sizeH: 28, offsetX: -36, offsetY: 2 },
       { color: 'rgb(96, 124, 158)', sizeW: 29, sizeH: 34, offsetX: -54, offsetY: 0 },
-      { color: 'rgb(214, 54, 60)', sizeW: 27, sizeH: 30, offsetX: 51, offsetY: -1 },
+      { color: 'rgb(242, 90, 68)', sizeW: 27, sizeH: 30, offsetX: 51, offsetY: -1 },
       { color: 'rgb(134, 162, 196)', sizeW: 36, sizeH: 24, offsetX: 21, offsetY: 1 },
-      { color: 'rgb(232, 72, 80)', sizeW: 30, sizeH: 22, offsetX: -21, offsetY: 0 },
+      { color: 'rgb(246, 112, 94)', sizeW: 30, sizeH: 22, offsetX: -21, offsetY: 0 },
       { color: 'rgb(108, 136, 170)', sizeW: 25, sizeH: 28, offsetX: 66, offsetY: 1 },
-      { color: 'rgb(200, 40, 46)', sizeW: 23, sizeH: 30, offsetX: -66, offsetY: -1 },
+      { color: 'rgb(241, 72, 50)', sizeW: 23, sizeH: 30, offsetX: -66, offsetY: -1 },
     ],
     light: [
-      { color: 'rgb(192, 31, 38)', sizeW: 45, sizeH: 36, offsetX: 0, offsetY: 2 },
+      { color: 'rgb(239, 60, 36)', sizeW: 45, sizeH: 36, offsetX: 0, offsetY: 2 },
       { color: 'rgb(74, 90, 108)', sizeW: 35, sizeH: 32, offsetX: 65, offsetY: 0 },
-      { color: 'rgb(214, 54, 60)', sizeW: 40, sizeH: 28, offsetX: -60, offsetY: 2 },
+      { color: 'rgb(242, 90, 68)', sizeW: 40, sizeH: 28, offsetX: -60, offsetY: 2 },
       { color: 'rgb(58, 70, 84)', sizeW: 35, sizeH: 34, offsetX: -90, offsetY: 0 },
-      { color: 'rgb(192, 31, 38)', sizeW: 38, sizeH: 30, offsetX: 85, offsetY: -1 },
+      { color: 'rgb(239, 60, 36)', sizeW: 38, sizeH: 30, offsetX: 85, offsetY: -1 },
       { color: 'rgb(90, 106, 128)', sizeW: 50, sizeH: 24, offsetX: 35, offsetY: 1 },
-      { color: 'rgb(168, 27, 34)', sizeW: 40, sizeH: 22, offsetX: -35, offsetY: 0 },
+      { color: 'rgb(196, 39, 16)', sizeW: 40, sizeH: 22, offsetX: -35, offsetY: 0 },
       { color: 'rgb(74, 90, 108)', sizeW: 35, sizeH: 28, offsetX: 110, offsetY: 1 },
-      { color: 'rgb(214, 54, 60)', sizeW: 30, sizeH: 30, offsetX: -110, offsetY: -1 },
+      { color: 'rgb(242, 90, 68)', sizeW: 30, sizeH: 30, offsetX: -110, offsetY: -1 },
     ],
   },
   colorful: {
@@ -508,15 +508,15 @@ function getLineColorGradients(colorVariant: BorderBeamColorVariant, isDark: boo
 // Inner gradient data matching v5.css exactly
 const lineInnerGradientData = {
   swiss: [
-    { color: 'rgba(192, 31, 38, 0.48)', sizeW: 33, sizeH: 30, offsetX: 0, offsetY: 0 },
+    { color: 'rgba(239, 60, 36, 0.48)', sizeW: 33, sizeH: 30, offsetX: 0, offsetY: 0 },
     { color: 'rgba(74, 90, 108, 0.42)', sizeW: 24, sizeH: 26, offsetX: 39, offsetY: -3 },
-    { color: 'rgba(214, 54, 60, 0.48)', sizeW: 27, sizeH: 24, offsetX: -36, offsetY: 0 },
+    { color: 'rgba(242, 90, 68, 0.48)', sizeW: 27, sizeH: 24, offsetX: -36, offsetY: 0 },
     { color: 'rgba(58, 70, 84, 0.42)', sizeW: 23, sizeH: 28, offsetX: -54, offsetY: -2 },
-    { color: 'rgba(192, 31, 38, 0.50)', sizeW: 24, sizeH: 24, offsetX: 51, offsetY: -1 },
+    { color: 'rgba(239, 60, 36, 0.50)', sizeW: 24, sizeH: 24, offsetX: 51, offsetY: -1 },
     { color: 'rgba(90, 106, 128, 0.45)', sizeW: 30, sizeH: 20, offsetX: 21, offsetY: 0 },
-    { color: 'rgba(168, 27, 34, 0.40)', sizeW: 25, sizeH: 18, offsetX: -21, offsetY: -2 },
+    { color: 'rgba(196, 39, 16, 0.40)', sizeW: 25, sizeH: 18, offsetX: -21, offsetY: -2 },
     { color: 'rgba(58, 70, 84, 0.45)', sizeW: 21, sizeH: 24, offsetX: 66, offsetY: 0 },
-    { color: 'rgba(214, 54, 60, 0.52)', sizeW: 18, sizeH: 26, offsetX: -66, offsetY: -1 },
+    { color: 'rgba(242, 90, 68, 0.52)', sizeW: 18, sizeH: 26, offsetX: -66, offsetY: -1 },
   ],
   colorful: [
     { color: 'rgba(255, 50, 100, 0.48)', sizeW: 33, sizeH: 30, offsetX: 0, offsetY: 0 },
@@ -579,20 +579,20 @@ const lineBloomColors = {
   swiss: {
     dark: {
       spikes: [
-        { color1: 'rgb(214, 54, 60)', color2: 'rgba(214, 54, 60, 1)' },
+        { color1: 'rgb(242, 90, 68)', color2: 'rgba(242, 90, 68, 1)' },
         { color1: 'rgba(120, 150, 185, 0.59)', color2: 'rgba(120, 150, 185, 0.29)' },
-        { color1: 'rgb(232, 72, 80)', color2: 'rgba(232, 72, 80, 1)' },
+        { color1: 'rgb(246, 112, 94)', color2: 'rgba(246, 112, 94, 1)' },
         { color1: 'rgba(96, 124, 158, 0.91)', color2: 'rgba(96, 124, 158, 0.45)' },
-        { color1: 'rgb(200, 40, 46)', color2: 'rgba(200, 40, 46, 1)' },
+        { color1: 'rgb(241, 72, 50)', color2: 'rgba(241, 72, 50, 1)' },
       ],
     },
     light: {
       spikes: [
-        { color1: 'rgb(192, 31, 38)', color2: 'rgba(192, 31, 38, 0.8)' },
+        { color1: 'rgb(239, 60, 36)', color2: 'rgba(239, 60, 36, 0.8)' },
         { color1: 'rgba(74, 90, 108, 0.7)', color2: 'rgba(74, 90, 108, 0.46)' },
-        { color1: 'rgb(214, 54, 60)', color2: 'rgba(214, 54, 60, 0.82)' },
+        { color1: 'rgb(242, 90, 68)', color2: 'rgba(242, 90, 68, 0.82)' },
         { color1: 'rgb(58, 70, 84)', color2: 'rgba(58, 70, 84, 0.7)' },
-        { color1: 'rgb(168, 27, 34)', color2: 'rgba(168, 27, 34, 0.78)' },
+        { color1: 'rgb(196, 39, 16)', color2: 'rgba(196, 39, 16, 0.78)' },
       ],
     },
   },
