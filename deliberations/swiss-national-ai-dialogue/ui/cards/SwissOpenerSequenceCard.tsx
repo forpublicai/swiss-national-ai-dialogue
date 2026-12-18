@@ -36,10 +36,8 @@ import {
   useSwissDict,
   useSwissLocale,
 } from "../../i18n";
-import { trackQuestionSkipped } from "../../analytics";
 import { usePausableHold } from "../use-pausable-hold";
 
-const SLUG = "swiss-national-ai-dialogue";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -511,12 +509,6 @@ export function SwissOpenerSequenceCard({
       next();
       return;
     }
-    trackQuestionSkipped({
-      campaignSlug: SLUG,
-      theme: event.theme ?? "",
-      openerId: step.opener_id ?? null,
-      kind: step.kind === "question" ? "mcq" : step.kind,
-    });
     const sentinel = stepCardAnswer(step, { skipped: true })!;
     const nextAnswers = stepAnswers.map((a, i) => (i === current ? sentinel : a));
     setStepAnswers(nextAnswers);

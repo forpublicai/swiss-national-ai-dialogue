@@ -1,13 +1,9 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState, type ReactNode } from "react";
+import { type CSSProperties, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/components/ui";
 
-import {
-  trackQuestionAnswered,
-  trackQuestionShown,
-} from "../../analytics";
 
 import type { AwaitingEventOf } from "../../types";
 import { splitTitledLabel, SwissCard } from "./SwissCardChrome";
@@ -21,9 +17,7 @@ type SliderStep = Extract<
   { kind: "slider" }
 >;
 
-const SLUG = "swiss-national-ai-dialogue";
 
-const shownFired = new Set<string>();
 
 function PoleLabel({
   label,
@@ -72,7 +66,6 @@ function PoleLabel({
 
 export function SwissContinuousSliderCard({
   step,
-  theme,
   answer,
   onAnswer,
   readOnly,
@@ -103,24 +96,7 @@ export function SwissContinuousSliderCard({
   const [position, setPosition] = useState(50);
   const [touched, setTouched] = useState(false);
 
-  const themeSlug = theme?.trim() || "unknown";
-  const trackParams = {
-    campaignSlug: SLUG,
-    theme: themeSlug,
-    openerId: step.opener_id ?? null,
-    kind: "slider" as const,
-  };
 
-  useEffect(() => {
-    if (readOnly || resolved || shownFired.has(step.question)) return;
-    shownFired.add(step.question);
-    trackQuestionShown({
-      campaignSlug: SLUG,
-      theme: themeSlug,
-      openerId: step.opener_id ?? null,
-      kind: "slider",
-    });
-  }, [readOnly, resolved, step.question, step.opener_id, themeSlug]);
 
   const stripRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -138,7 +114,6 @@ export function SwissContinuousSliderCard({
 
   const confirm = () => {
     if (locked || !touched) return;
-    trackQuestionAnswered({ ...trackParams, position });
     onAnswer({ position });
   };
 

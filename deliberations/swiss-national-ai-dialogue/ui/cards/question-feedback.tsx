@@ -12,12 +12,10 @@ import { ThumbsDown, ThumbsUp } from "lucide-react";
 
 import { cn } from "@/components/ui";
 
-import { trackQuestionNoted, trackQuestionRated } from "../../analytics";
 import { useSwissDict } from "../../i18n";
 import type { SnadQuestionVerdict } from "../../types";
 import type { AuthoredStep } from "./sequence-steps";
 
-const SLUG = "swiss-national-ai-dialogue";
 
 const NO_VERDICT: SnadQuestionVerdict = { rating: null, note: "" };
 
@@ -65,11 +63,6 @@ export function QuestionFeedbackProvider({
       if (!openerId) return;
       const previous = verdicts[openerId] ?? NO_VERDICT;
       persist(openerId, { ...previous, rating });
-      trackQuestionRated({
-        ...eventParams(step, theme),
-        rating: rating ?? "none",
-        changed: previous.rating !== null,
-      });
       if (!rating) {
         if (!previous.note) setOpenPanel(null);
         return;
@@ -84,11 +77,6 @@ export function QuestionFeedbackProvider({
       const previous = verdicts[openerId] ?? NO_VERDICT;
       persist(openerId, { ...previous, note });
       setOpenPanel(null);
-      trackQuestionNoted({
-        ...eventParams(step, theme),
-        rating: previous.rating ?? "none",
-        length: note.length,
-      });
     },
   };
 
@@ -99,19 +87,6 @@ export function QuestionFeedbackProvider({
   );
 }
 
-function eventParams(step: AuthoredStep, theme: string | undefined) {
-  return {
-    campaignSlug: SLUG,
-    theme: theme ?? "",
-    openerId: step.opener_id ?? null,
-    kind: (step.kind === "question" ? "mcq" : step.kind) as
-      | "binary"
-      | "mcq"
-      | "slider"
-      | "budget"
-      | "ranking",
-  };
-}
 
 function useQuestionVerdict(step: AuthoredStep) {
   const store = useContext(QuestionFeedbackContext);

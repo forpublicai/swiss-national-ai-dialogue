@@ -11,7 +11,7 @@
  *   paper  #F6F6F6  the page ground — one flat field
  *   white  #FFFFFF  interactive surfaces (option boxes, reveal panels) — via --card
  *   ink    #111111  body text — near-black
- *   red    #C01F26  the single accent — selected states, CTAs, the poster field
+ *   red    #E42A11  the single accent (Public AI's text-safe brand red; #EF3C24 for decoration) — selected states, CTAs, the poster field
  *   (plus one quiet alpine slate #3A4654 for links / secondary)
  *
  * We override the full light token set on the ThemedRoot wrapper (a nearer
@@ -56,10 +56,10 @@
 
   /* Swiss red — the single brand accent. Confident as a flat fill: selected
      options, CTAs, the poster field, the poll panels' red edge. */
-  --primary: #c01f26;
+  --primary: #e42a11;
   --primary-foreground: #ffffff;
-  --primary-icon: #c01f26;
-  --ring: #c01f26;
+  --primary-icon: #ef3c24;
+  --ring: #e42a11;
 
   /* One quiet alpine slate for links / secondary, so the surface isn't all red. */
   --secondary: #3a4654;
@@ -90,7 +90,7 @@
      otherwise win, so override the button tokens directly). */
   --button-primary-bg: var(--primary);
   --button-primary-fg: #ffffff;
-  --button-primary-hover-bg: #a51b22;
+  --button-primary-hover-bg: #c22410;
 
   /* Voting / agree-disagree tokens kept functional for any default card that
      uses them; not part of the three-colour brand story. */

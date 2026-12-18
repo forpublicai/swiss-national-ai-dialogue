@@ -47,7 +47,6 @@ All configuration is environment variables; see `.env.example`.
 | `LLM_MODEL` | no | Model id (default `apertus-ai/Apertus-v1.5-70B-integration`) |
 | `ADMIN_PASSWORD` | yes in production | Basic-auth password for `/admin` |
 | `PARTNER_SESSION_SECRET`, `PARTNER_ADMIN_SLUG` | for `/partner` | Enable the access-key admin surface |
-| `NEXT_PUBLIC_AMPLITUDE_ID` | no | Amplitude analytics, loaded only after cookie consent |
 | `SERVER_ACTIONS_ALLOWED_ORIGINS` | no | Extra hostnames for server actions behind a Host-rewriting proxy |
 
 ## Deploy on Vercel + Neon
@@ -107,7 +106,7 @@ deliberations/swiss-national-ai-dialogue/
   tests/                               integration, unit, and e2e tests
 components/ui/, styles/                base UI components and design tokens
 db/, drizzle/                          database pool and migrations
-lib/                                   model endpoint, analytics, partner auth
+lib/                                   model endpoint, partner auth
 scripts/contribution-interview-eval/   persona evals for the AI interviewer
 ```
 

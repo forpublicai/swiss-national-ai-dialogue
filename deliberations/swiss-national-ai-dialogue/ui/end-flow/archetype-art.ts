@@ -1,7 +1,7 @@
 import { PERSONA_AXES, type PersonaAxes, type PersonaKey } from "../../archetype";
 
-const RED = "#c01f26";
-const RED_DEEP = "#9a161c";
+const RED = "#ef3c24";
+const RED_DEEP = "#b8260f";
 const INK = "#1f1c18";
 const PAPER = "#fdfdfa";
 const TINT = "#f0ece1";

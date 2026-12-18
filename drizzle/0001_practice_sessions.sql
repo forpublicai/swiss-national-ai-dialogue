@@ -1,0 +1,1 @@
+ALTER TABLE "snad"."sessions" ADD COLUMN "practice" boolean DEFAULT false NOT NULL;

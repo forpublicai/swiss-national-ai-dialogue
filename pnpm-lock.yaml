@@ -8,15 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@amplitude/analytics-browser':
-        specifier: ^2.27.0
-        version: 2.47.2
-      '@amplitude/engagement-browser':
-        specifier: ^1.0.6
-        version: 1.0.12
-      '@amplitude/plugin-session-replay-browser':
-        specifier: ^1.23.6
-        version: 1.35.5(@amplitude/rrweb@2.1.4)
       '@fontsource/commissioner':
         specifier: 5.3.0
         version: 5.3.0
@@ -138,92 +129,6 @@ packages:
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
-
-  '@amplitude/analytics-browser@2.47.2':
-    resolution: {integrity: sha512-6WsH/UszMm1H4tbicmWGuOM8uWXWvihUh1kaX28fU8r9K2HqZU70CcawRaHgGNeadQjOAGua8QymX14A8FPM/w==}
-
-  '@amplitude/analytics-connector@1.6.8':
-    resolution: {integrity: sha512-ryZUsakytEZZ+g/O5mTsObckhCKtZrNdZw+KKcbuzVCZa1LJFPWHvKj+jwQpPO0ngsbb6oEpC5laaIEM5B4XKQ==}
-
-  '@amplitude/analytics-core@2.55.0':
-    resolution: {integrity: sha512-fzjXEWX2o5I58Tl5jYaw2G5Tp5ejfcDkayWMogEThCl/fd6AqRKkrl/dVVqGV3h/GS3HZws7J4baIWkaq92jkQ==}
-
-  '@amplitude/analytics-core@2.59.0':
-    resolution: {integrity: sha512-osXJU1QVOgbqyAvtQpqr9lDhOfos4+q5UWT1R9BcyZDU0AqsFusaGnk/vOebi3ySKOQh29sUFHViLnSn1BrziQ==}
-
-  '@amplitude/analytics-types@1.4.0':
-    resolution: {integrity: sha512-RiMPHBqdrJ8ktTqG+Wzj2htnN/PCG9jGZG0SXtTFnWwVvcAJYbYm55/nrP1TTyrx1OlLhvF2VG3lVUP/xGAU8w==}
-
-  '@amplitude/analytics-types@2.11.1':
-    resolution: {integrity: sha512-wFEgb0t99ly2uJKm5oZ28Lti0Kh5RecR5XBkwfUpDzn84IoCIZ8GJTsMw/nThu8FZFc7xFDA4UAt76zhZKrs9A==}
-
-  '@amplitude/element-selector@0.3.1':
-    resolution: {integrity: sha512-JbRgNzb7kT8CTSbI9o+2TmM7ASKZt1TMvmSrYJwDRE1OuaOCHpUlqVhqtzmKbMvoJIZq1SKlTx23frzo4NzbJg==}
-
-  '@amplitude/engagement-browser@1.0.12':
-    resolution: {integrity: sha512-7c1Vw24402Mo2b32p2fcwYWMd5PIXPrLPEOJfHS23H2PpARB8cmHYo9g8qY5BinZ1oSclSEpIR9XwKdOpJJd7w==}
-
-  '@amplitude/experiment-core@0.7.2':
-    resolution: {integrity: sha512-Wc2NWvgQ+bLJLeF0A9wBSPIaw0XuqqgkPKsoNFQrmS7r5Djd56um75In05tqmVntPJZRvGKU46pAp8o5tdf4mA==}
-
-  '@amplitude/plugin-autocapture-browser@1.29.5':
-    resolution: {integrity: sha512-A7AK7ckIRVZjaFZOA4xCOfETI0vUMJgjcfPWnYYVLgIfeg0z4GYN+3YMFGFtiKV6uCHEQ9Uwfog5Liq6KwFfKA==}
-
-  '@amplitude/plugin-custom-enrichment-browser@0.1.22':
-    resolution: {integrity: sha512-KDTVCOmivrLzp1Q9EJuU61Yzw0Mip9DU/VnMnfROD37rCv0QX78O7RuYVzN+R6sprgUw+tkmS512PmkbVLOFsA==}
-
-  '@amplitude/plugin-event-property-attribution-browser@0.2.19':
-    resolution: {integrity: sha512-kqBfklYHBtLFd9SzViusk9ekHFrWiyD1C7y7tW3N9WhUSSiOzUhv/ZN3PTfJNopJDvcTc9Yc50g38DUEQnSqRQ==}
-
-  '@amplitude/plugin-network-capture-browser@1.10.19':
-    resolution: {integrity: sha512-KqVjL6l4Jt+R97mT3yRsopze0FvqV4So7LoKyKmlCZQk4GXLTTSWHkruptgXHabpRlW7Q9ywHMrMfJ1msviK9g==}
-
-  '@amplitude/plugin-page-url-enrichment-browser@0.7.29':
-    resolution: {integrity: sha512-tszlkSpuCm5UtLQfm2rzRgFIn3aS6BBz4Gqso3KMOVB+6HedX3mZV3DXuamkoT0Rs3qIE3HXiH8HhAGIC/UB8Q==}
-
-  '@amplitude/plugin-page-view-tracking-browser@2.11.19':
-    resolution: {integrity: sha512-JEco8sDC+seD/WW8ISBCY5hbGQ0HQFHzJxSIEZfZhdDFd/VTboLZGlB8LEXfFxodoYC1cTsPY6sFJfeyTFozWQ==}
-
-  '@amplitude/plugin-session-replay-browser@1.35.5':
-    resolution: {integrity: sha512-y7ERmyvOvH79BdzQrokucPixdXs7K+fBr+SUNTNx2M8hh2XLXvgcgmUOT0arcAk45uqBjxRVCoufuJsur2Ljkw==}
-
-  '@amplitude/plugin-web-vitals-browser@1.2.2':
-    resolution: {integrity: sha512-JcAouwHsmFwvCeTcUdeEKUQuHz3pJKX06504ZE2fBZQkEUmdhYIBB8UzVwgSuhAk/wLItlXambyzh0NV/1KxQg==}
-
-  '@amplitude/rrdom@2.1.2':
-    resolution: {integrity: sha512-jIjDnuZGW7f4Nb7jxbQG7wz4bcS6rIkHeneLgF5EFj5o7O2kJu7tw0z7PND9eo982nSswiHb56mkAfGcue911Q==}
-
-  '@amplitude/rrweb-plugin-console-record@2.0.0-alpha.40':
-    resolution: {integrity: sha512-vtY7T/kGFl62nC1u7ZUXQvU7ulB70cZGVHPRN/SO9fzVfsY7y6rCmBfoc2jS5KmISdlgkVzMjY2r/EE2Gk9AQA==}
-    peerDependencies:
-      '@amplitude/rrweb': ^2.0.0-alpha.40
-
-  '@amplitude/rrweb-record@2.0.0-alpha.40':
-    resolution: {integrity: sha512-5cJhQwzhymJWX5/XOtpWK0h2NLq9+t2YiO6ub0cdZ9F5AZizaRbsVH88int07DfX0YiXTKWbISezVuduCLqgSQ==}
-
-  '@amplitude/rrweb-snapshot@2.1.2':
-    resolution: {integrity: sha512-xdASm3wP2hHnEZL6Y0+uFO7rBCRYadKIRLwVJewpln+BHj+F96GGfw2JmsZx4J/5a+kXRFgtajp9mEboy3dyxw==}
-
-  '@amplitude/rrweb-types@2.0.0-alpha.40':
-    resolution: {integrity: sha512-rP7CBDkzXupxOA7ukvC+zDYLuCtsz54TuJKC4+5O72Jsz4YdokLznKZRG34P6zXozfhGU0261qckk87lLY6mKQ==}
-
-  '@amplitude/rrweb-types@2.1.2':
-    resolution: {integrity: sha512-HvzZpWGigXGXmtGntyDoNbk6i2YO89wrFV1tkILns7R4ECntsNsXzwP72oyWYVpONvU/x0xM5oe6/rzv4L29BQ==}
-
-  '@amplitude/rrweb-utils@2.1.2':
-    resolution: {integrity: sha512-FRiJj7h1ziiWqW9hbmr1PfQoCgpX7zxhqVdlVaFE9NkqzXlePmStjOgkBLNnz/WbBD0A4pZp26o9Cy0he47Qwg==}
-
-  '@amplitude/rrweb@2.1.4':
-    resolution: {integrity: sha512-gekHWNqw8aKmNiWPOaI7RG62pE5K4un6bOYVgbAjbt6STBYD6kd+1LzwhYiC31VaU4igWydZXOvjIWxYuJ6MEQ==}
-
-  '@amplitude/session-replay-browser@1.51.0':
-    resolution: {integrity: sha512-7+fa3no9p2GA4U7VNFVgUcYwEeZFyW+9wC6v7W7TgmmZFz2TIkVaSjScbj5/LPc9iu55YXk9DHcJnzIxtWdrhA==}
-
-  '@amplitude/session-replay-dom-privacy@0.2.0':
-    resolution: {integrity: sha512-SkKZ61Q5yGXFUW5Qw4RyFyyVSz1kxeJtAuYDxDpeOYM6hNHUnNgJzjOGNPtZS3FmkJkDoIGVa5oCqQHqqdvU0w==}
-
-  '@amplitude/targeting@0.3.10':
-    resolution: {integrity: sha512-z1Vl10M8qHRPs51/cNBWc8HEo1QrAZZtfKzI9Uuim3hCAE/XlPPZzhIwDfZE1qlgFIXLNq1MeNKJTgdDh7A2hg==}
 
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
@@ -2332,9 +2237,6 @@ packages:
   '@types/babel__traverse@7.28.0':
     resolution: {integrity: sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==}
 
-  '@types/css-font-loading-module@0.0.7':
-    resolution: {integrity: sha512-nl09VhutdjINdWyXxHWN/w9zlNCfr60JUqJbd24YXUuCwgeL0TpFSdElCwb6cxfB6ybE19Gjj4g0jsgkXxKv1Q==}
-
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
@@ -2384,9 +2286,6 @@ packages:
 
   '@types/yargs@17.0.35':
     resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
-
-  '@types/zen-observable@0.8.3':
-    resolution: {integrity: sha512-fbF6oTd4sGGy0xjHPKAt+eS2CrxJ3+6gQ3FGcBoIJR2TLAyCkCyI8JqZNy+FeON0AhVgNJoUumVoZQjBFUqHkw==}
 
   '@typescript-eslint/eslint-plugin@8.76.0':
     resolution: {integrity: sha512-zZlTnZBaPtAuFcbFsFjUU5DcAj47rn4YH6I1gmIt9KqWYwsSjVDM6Sw/HlahpynfX/a2tTu3ybRCqUeuLMWS2g==}
@@ -2567,9 +2466,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@xstate/fsm@1.6.5':
-    resolution: {integrity: sha512-b5o1I6aLNeYlU/3CPlj/Z91ybk1gUsKT+5NAJI+2W4UjvS5KLG28K9v5UvNoFVjHV8PajVZ00RH3vnjyQO7ZAw==}
-
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
     peerDependencies:
@@ -2714,10 +2610,6 @@ packages:
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
-
-  base64-arraybuffer@1.0.2:
-    resolution: {integrity: sha512-I3yl4r9QB5ZRY3XuJVEPfc2XhZO6YweFPI+UovAzn+8/hb3oJ6lnysaFcjVpkCPfVWFUDvoZ8kmVDP7WyRtYtQ==}
-    engines: {node: '>= 0.6.0'}
 
   baseline-browser-mapping@2.11.26:
     resolution: {integrity: sha512-GLQdD3y6UF8iVuMJl5fHgE4jdn/ua7n+toKfLgNlg3BqQtOZjpy68T8Tup8/wGWZCDlm7KMg7tPb4MPn7oN0TQ==}
@@ -3503,9 +3395,6 @@ packages:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
 
-  idb@8.0.0:
-    resolution: {integrity: sha512-l//qvlAKGmQO31Qn7xdzagVPPaHTxXx199MhrAFuVBTPqydcPYBWjkrbv4Y0ktB+GmWOiwHl237UUOrLmQxLvw==}
-
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
@@ -3845,9 +3734,6 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  js-base64@3.9.4:
-    resolution: {integrity: sha512-PtOMXpEGuP0RRiRXsjzHzl44dMHxSu2CPvAhinupR1tBa88me+1DPqsobl7eupn5UukjLkln1ZnAOAOXOrYG0Q==}
-
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -4080,9 +3966,6 @@ packages:
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
-
-  mitt@3.0.1:
-    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
   motion-dom@12.43.0:
     resolution: {integrity: sha512-azKON4d9S65PEoFUiQTMTgPheEmzf2QngdRc50AKfJp9Q9mmcBVw22c8eMq9k8kxOFHdL7+WZY7N/5F/lwiDag==}
@@ -4504,9 +4387,6 @@ packages:
     resolution: {integrity: sha512-wtZlHyOje6OZTGqAoaDKxFkgRtkF9CnHAVnCHKfuj200wAgL+bSJhdsCD2l0Qx/2ekEXjPWcyKkfGb5CPboslg==}
     engines: {node: '>=0.4'}
 
-  safe-json-stringify@1.2.0:
-    resolution: {integrity: sha512-gH8eh2nZudPQO6TytOvbxnuhYBOvDBBLW52tz5q6X58lJcd/tkmqFR+5Z9adS8aJtURSXWThWy/xJtJwixErvg==}
-
   safe-push-apply@1.0.0:
     resolution: {integrity: sha512-iKE9w/Z7xCzUMIZqdBsp6pEQvwuEebH4vdpjcDWnyzaI6yl6O9FHvVpmGelvEHNsoY6wGblkxR6Zty/h00WiSA==}
     engines: {node: '>= 0.4'}
@@ -4895,9 +4775,6 @@ packages:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
 
-  web-vitals@6.2.1:
-    resolution: {integrity: sha512-rLcLXA2sx6+9dE88NHFubwTtGxpK4yYBLj6qHPdFoCaLr0cXGb4efOqtKLlm4loGA4OEKHIQKMKzZkKyOh5ctw==}
-
   webidl-conversions@7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
@@ -4997,9 +4874,6 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zen-observable@0.10.0:
-    resolution: {integrity: sha512-iI3lT0iojZhKwT5DaFy2Ce42n3yFcLdFyOh01G7H0flMY60P8MJuVFEoJoNwXlmAyQ45GrjL6AcZmmlv8A5rbw==}
-
   zod@4.6.5:
     resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
 
@@ -5008,159 +4882,6 @@ snapshots:
   '@adobe/css-tools@4.5.0': {}
 
   '@alloc/quick-lru@5.3.0': {}
-
-  '@amplitude/analytics-browser@2.47.2':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      '@amplitude/plugin-autocapture-browser': 1.29.5
-      '@amplitude/plugin-custom-enrichment-browser': 0.1.22
-      '@amplitude/plugin-event-property-attribution-browser': 0.2.19
-      '@amplitude/plugin-network-capture-browser': 1.10.19
-      '@amplitude/plugin-page-url-enrichment-browser': 0.7.29
-      '@amplitude/plugin-page-view-tracking-browser': 2.11.19
-      '@amplitude/plugin-web-vitals-browser': 1.2.2
-      tslib: 2.8.1
-
-  '@amplitude/analytics-connector@1.6.8': {}
-
-  '@amplitude/analytics-core@2.55.0':
-    dependencies:
-      '@amplitude/analytics-connector': 1.6.8
-      '@types/zen-observable': 0.8.3
-      safe-json-stringify: 1.2.0
-      tslib: 2.8.1
-      zen-observable: 0.10.0
-
-  '@amplitude/analytics-core@2.59.0':
-    dependencies:
-      '@amplitude/analytics-connector': 1.6.8
-      '@types/zen-observable': 0.8.3
-      safe-json-stringify: 1.2.0
-      tslib: 2.8.1
-      zen-observable: 0.10.0
-
-  '@amplitude/analytics-types@1.4.0': {}
-
-  '@amplitude/analytics-types@2.11.1': {}
-
-  '@amplitude/element-selector@0.3.1':
-    dependencies:
-      tslib: 2.8.1
-
-  '@amplitude/engagement-browser@1.0.12':
-    dependencies:
-      '@amplitude/analytics-types': 1.4.0
-
-  '@amplitude/experiment-core@0.7.2':
-    dependencies:
-      js-base64: 3.9.4
-
-  '@amplitude/plugin-autocapture-browser@1.29.5':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      '@amplitude/element-selector': 0.3.1
-      tslib: 2.8.1
-
-  '@amplitude/plugin-custom-enrichment-browser@0.1.22':
-    dependencies:
-      '@amplitude/analytics-core': 2.55.0
-      tslib: 2.8.1
-
-  '@amplitude/plugin-event-property-attribution-browser@0.2.19':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      tslib: 2.8.1
-
-  '@amplitude/plugin-network-capture-browser@1.10.19':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      tslib: 2.8.1
-
-  '@amplitude/plugin-page-url-enrichment-browser@0.7.29':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      tslib: 2.8.1
-
-  '@amplitude/plugin-page-view-tracking-browser@2.11.19':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      tslib: 2.8.1
-
-  '@amplitude/plugin-session-replay-browser@1.35.5(@amplitude/rrweb@2.1.4)':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      '@amplitude/analytics-types': 2.11.1
-      '@amplitude/rrweb-plugin-console-record': 2.0.0-alpha.40(@amplitude/rrweb@2.1.4)
-      '@amplitude/rrweb-record': 2.0.0-alpha.40
-      '@amplitude/session-replay-browser': 1.51.0(@amplitude/rrweb@2.1.4)
-      tslib: 2.8.1
-    transitivePeerDependencies:
-      - '@amplitude/rrweb'
-
-  '@amplitude/plugin-web-vitals-browser@1.2.2':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      tslib: 2.8.1
-      web-vitals: 6.2.1
-
-  '@amplitude/rrdom@2.1.2':
-    dependencies:
-      '@amplitude/rrweb-snapshot': 2.1.2
-
-  '@amplitude/rrweb-plugin-console-record@2.0.0-alpha.40(@amplitude/rrweb@2.1.4)':
-    dependencies:
-      '@amplitude/rrweb': 2.1.4
-
-  '@amplitude/rrweb-record@2.0.0-alpha.40':
-    dependencies:
-      '@amplitude/rrweb': 2.1.4
-      '@amplitude/rrweb-types': 2.1.2
-
-  '@amplitude/rrweb-snapshot@2.1.2':
-    dependencies:
-      postcss: 8.5.28
-
-  '@amplitude/rrweb-types@2.0.0-alpha.40': {}
-
-  '@amplitude/rrweb-types@2.1.2': {}
-
-  '@amplitude/rrweb-utils@2.1.2': {}
-
-  '@amplitude/rrweb@2.1.4':
-    dependencies:
-      '@amplitude/rrdom': 2.1.2
-      '@amplitude/rrweb-snapshot': 2.1.2
-      '@amplitude/rrweb-types': 2.1.2
-      '@amplitude/rrweb-utils': 2.1.2
-      '@types/css-font-loading-module': 0.0.7
-      '@xstate/fsm': 1.6.5
-      base64-arraybuffer: 1.0.2
-      mitt: 3.0.1
-
-  '@amplitude/session-replay-browser@1.51.0(@amplitude/rrweb@2.1.4)':
-    dependencies:
-      '@amplitude/analytics-core': 2.59.0
-      '@amplitude/analytics-types': 2.11.1
-      '@amplitude/rrweb-plugin-console-record': 2.0.0-alpha.40(@amplitude/rrweb@2.1.4)
-      '@amplitude/rrweb-record': 2.0.0-alpha.40
-      '@amplitude/rrweb-types': 2.0.0-alpha.40
-      '@amplitude/session-replay-dom-privacy': 0.2.0
-      '@amplitude/targeting': 0.3.10
-      idb: 8.0.0
-      tslib: 2.8.1
-    transitivePeerDependencies:
-      - '@amplitude/rrweb'
-
-  '@amplitude/session-replay-dom-privacy@0.2.0':
-    dependencies:
-      tslib: 2.8.1
-
-  '@amplitude/targeting@0.3.10':
-    dependencies:
-      '@amplitude/analytics-types': 2.11.1
-      '@amplitude/experiment-core': 0.7.2
-      idb: 8.0.0
-      tslib: 2.8.1
 
   '@asamuzakjp/css-color@3.2.0':
     dependencies:
@@ -7136,8 +6857,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.8
 
-  '@types/css-font-loading-module@0.0.7': {}
-
   '@types/estree@1.0.9': {}
 
   '@types/istanbul-lib-coverage@2.0.6': {}
@@ -7192,8 +6911,6 @@ snapshots:
   '@types/yargs@17.0.35':
     dependencies:
       '@types/yargs-parser': 21.0.3
-
-  '@types/zen-observable@0.8.3': {}
 
   '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
@@ -7365,8 +7082,6 @@ snapshots:
 
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
-
-  '@xstate/fsm@1.6.5': {}
 
   acorn-jsx@5.3.2(acorn@8.18.0):
     dependencies:
@@ -7554,8 +7269,6 @@ snapshots:
   balanced-match@1.0.2: {}
 
   balanced-match@4.0.4: {}
-
-  base64-arraybuffer@1.0.2: {}
 
   baseline-browser-mapping@2.11.26: {}
 
@@ -8446,8 +8159,6 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  idb@8.0.0: {}
-
   ignore@5.3.2: {}
 
   ignore@7.0.11: {}
@@ -9006,8 +8717,6 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  js-base64@3.9.4: {}
-
   js-tokens@4.0.0: {}
 
   js-yaml@3.15.2:
@@ -9212,8 +8921,6 @@ snapshots:
   minimist@1.2.8: {}
 
   minipass@7.1.3: {}
-
-  mitt@3.0.1: {}
 
   motion-dom@12.43.0:
     dependencies:
@@ -9685,8 +9392,6 @@ snapshots:
       has-symbols: 1.1.0
       isarray: 2.0.5
 
-  safe-json-stringify@1.2.0: {}
-
   safe-push-apply@1.0.0:
     dependencies:
       es-errors: 1.3.0
@@ -10139,8 +9844,6 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  web-vitals@6.2.1: {}
-
   webidl-conversions@7.0.0: {}
 
   whatwg-encoding@3.1.1:
@@ -10245,7 +9948,5 @@ snapshots:
       yargs-parser: 21.1.1
 
   yocto-queue@0.1.0: {}
-
-  zen-observable@0.10.0: {}
 
   zod@4.6.5: {}

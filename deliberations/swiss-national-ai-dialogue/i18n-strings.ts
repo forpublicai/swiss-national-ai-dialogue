@@ -2,7 +2,6 @@ import type { PersonaAxis } from "./archetype";
 
 export type SwissLocale = "de" | "fr" | "it" | "en" | "rm";
 
-export type FaqEntry = { question: string; answer: string };
 
 export interface SwissDict {
   langStep: {
@@ -249,7 +248,6 @@ export interface SwissDict {
     placeholder: string;
     stem: string;
   };
-  faq: FaqEntry[];
   hero: {
     question: string; // the H1 headline
     tagline: string; // sub-headline framing why this matters
@@ -264,21 +262,6 @@ export interface SwissDict {
     collaboration: string;
     legal: string; // copy before the terms link
     terms: string; // link text
-  };
-  cookieConsent: {
-    title: string;
-    body: string;
-    acceptAll: string;
-    rejectAll: string;
-    customize: string;
-    save: string;
-    alwaysOn: string;
-    manage: string;
-    categories: {
-      necessary: { label: string; desc: string };
-      analytics: { label: string; desc: string };
-      marketing: { label: string; desc: string };
-    };
   };
   errorRetry: { message: string; retry: string };
   quoteWall: { readMore: string; showLess: string };
@@ -582,43 +565,6 @@ const en: SwissDict = {
     placeholder: "Type here…",
     stem: "In my own words, …",
   },
-  faq: [
-    {
-      question: "What is this about?",
-      answer:
-        "AI is already shaping decisions that affect daily life in Switzerland, yet ordinary residents are rarely asked what they think. This dialogue gathers the public's own views on AI, in their own words, to build the most comprehensive picture of what Swiss residents actually want from it, not what experts assume on their behalf.",
-    },
-    {
-      question: "Who is running it?",
-      answer:
-        "Public AI and Public AI Switzerland, the largest deployers of Switzerland's Apertus in the world, in collaboration with the Swiss National AI Initiative (the builders of Apertus, including ETHZ, EPFL, and CSCS), Change.org, the Collective Intelligence Project, Swiss {ai} Weeks, and Metagov. It is not a government project, and taking part does not commit you to anything.",
-    },
-    {
-      question: "Do I need to know anything about AI to take part?",
-      answer:
-        "No. The questions are about everyday judgment calls: when an AI should answer or hold back, how your data should be handled, whether the AI should work the same everywhere in Switzerland. You don't need any technical background to have a valuable view.",
-    },
-    {
-      question: "Why does this look like a chat?",
-      answer:
-        "Instead of a fixed form, our interviewer asks you short questions about Swiss AI and follows up on your answers, so we capture the reasoning behind your views rather than just a tick-box. Some questions appear as cards (a quick choice, a ranking, a map) that you answer in place. You can end the conversation whenever you like.",
-    },
-    {
-      question: "Is it anonymous?",
-      answer:
-        "Yes. We don't ask for your name or email. A short-lived cookie keeps your session linked across this one conversation, and your responses are stored as anonymous research data. We ask which canton you're from only to understand how views differ across regions, never to identify you.",
-    },
-    {
-      question: "What happens to what I say?",
-      answer:
-        "Your answers are anonymised and published in an open public report, and will be read by the people shaping Swiss AI policy as well as those building and deploying Swiss AI. Your input feeds directly into the next [Swiss AI Charter](https://www.apertus-ai.org/pages/charter/). Your voice becomes part of the record alongside those of thousands of other residents.",
-    },
-    {
-      question: "Will the AI reply in my language?",
-      answer:
-        "Yes, this conversation runs in German, French, Italian or English, and you can switch at any time using the language button. Multilingualism is a core commitment of the Swiss AI effort, alongside neutrality and federalism, and your answers help decide exactly how the AI should handle Switzerland's languages.",
-    },
-  ],
   hero: {
     question: "Your voice on AI in Switzerland",
     tagline:
@@ -663,35 +609,11 @@ const en: SwissDict = {
   footer: {
     heading: "About this dialogue",
     intro:
-      "{name} gathers what ordinary residents across Switzerland actually think about AI: what they find useful, what concerns them, and what they'd want decision-makers to know. Answers are anonymised and published in an open public report. This dialogue is not a government project, and taking part does not commit you to anything.",
+      "{name} gathers what ordinary residents across Switzerland actually think about AI: what they find useful, what concerns them, and what they'd want decision-makers to know. Round 1 ran from July to October 2026, and its results are published in an open paper. This dialogue is not a government project, and taking part does not commit you to anything.",
     collaboration: "Built in collaboration with:",
     legal:
       "Your responses are anonymous and stored as research data. By taking part you agree to our",
     terms: "Terms of Use and Privacy Notice",
-  },
-  cookieConsent: {
-    title: "Your privacy choices",
-    body: "We use strictly necessary cookies to run this dialogue. With your consent we also use analytics cookies to understand how the dialogue is used and improve it. You can change your choice at any time.",
-    acceptAll: "Accept all",
-    rejectAll: "Reject all",
-    customize: "Customize",
-    save: "Save choices",
-    alwaysOn: "Always on",
-    manage: "Manage cookies",
-    categories: {
-      necessary: {
-        label: "Strictly necessary",
-        desc: "Required to run the dialogue: remembering your conversation and language. Always active.",
-      },
-      analytics: {
-        label: "Analytics",
-        desc: "Help us understand how the dialogue is used so we can improve it, including session replay.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Used to measure and target advertising about the dialogue.",
-      },
-    },
   },
   errorRetry: { message: "That didn't go through.", retry: "Try again" },
   quoteWall: { readMore: "Read the full quote", showLess: "Show less" },
@@ -1001,43 +923,6 @@ const de: SwissDict = {
       finishWithout: "Überspringen",
     },
   },
-  faq: [
-    {
-      question: "Worum geht es hier?",
-      answer:
-        "KI prägt in der Schweiz schon heute Entscheidungen, die das tägliche Leben betreffen, doch ganz normale Einwohnerinnen und Einwohner werden nur selten nach ihrer Meinung gefragt. Dieser Dialog sammelt die eigenen Ansichten der Öffentlichkeit zur KI, in ihren eigenen Worten, um das umfassendste Bild davon zu zeichnen, was die Menschen in der Schweiz tatsächlich von ihr erwarten, und nicht das, was Fachleute stellvertretend für sie annehmen.",
-    },
-    {
-      question: "Wer führt es durch?",
-      answer:
-        "Public AI und Public AI Switzerland, die weltweit grössten Betreiber des Schweizer Apertus, in Zusammenarbeit mit der Swiss National AI Initiative (den Entwicklern von Apertus, darunter ETHZ, EPFL und CSCS), Change.org, dem Collective Intelligence Project, Swiss {ai} Weeks und Metagov. Es ist kein Regierungsprojekt, und die Teilnahme verpflichtet Sie zu nichts.",
-    },
-    {
-      question: "Muss ich etwas über KI wissen, um teilzunehmen?",
-      answer:
-        "Nein. Die Fragen drehen sich um alltägliche Abwägungen: wann eine KI antworten oder sich zurückhalten sollte, wie mit Ihren Daten umgegangen werden soll, ob die KI überall in der Schweiz gleich funktionieren soll. Sie brauchen keinen technischen Hintergrund, um eine wertvolle Meinung zu haben.",
-    },
-    {
-      question: "Warum sieht das aus wie ein Chat?",
-      answer:
-        "Statt eines starren Formulars stellt unser Interviewer Ihnen kurze Fragen zur Schweizer KI und hakt bei Ihren Antworten nach, damit wir die Überlegungen hinter Ihren Ansichten erfassen und nicht nur ein Kreuzchen. Manche Fragen erscheinen als Karten (eine schnelle Wahl, eine Rangfolge, eine Karte), die Sie direkt beantworten. Sie können das Gespräch jederzeit beenden.",
-    },
-    {
-      question: "Ist es anonym?",
-      answer:
-        "Ja. Wir fragen weder nach Ihrem Namen noch Ihrer E-Mail. Ein kurzlebiges Cookie verknüpft Ihre Sitzung über dieses eine Gespräch hinweg, und Ihre Antworten werden als anonyme Forschungsdaten gespeichert. Wir fragen nur nach Ihrem Kanton, um zu verstehen, wie sich Ansichten zwischen Regionen unterscheiden, nie, um Sie zu identifizieren.",
-    },
-    {
-      question: "Was passiert mit dem, was ich sage?",
-      answer:
-        "Ihre Antworten werden anonymisiert und in einem öffentlich zugänglichen Bericht veröffentlicht und von den Menschen gelesen, die die Schweizer KI-Politik gestalten, sowie von denen, die die Schweizer KI bauen und betreiben. Ihre Beiträge fliessen direkt in die nächste [Schweizer KI-Charta](https://www.apertus-ai.org/pages/charter/) ein. Ihre Stimme wird Teil des Protokolls, gemeinsam mit denen von Tausenden anderen Einwohnerinnen und Einwohnern.",
-    },
-    {
-      question: "Antwortet die KI in meiner Sprache?",
-      answer:
-        "Ja, dieses Gespräch läuft auf Deutsch, Französisch, Italienisch oder Englisch, und Sie können jederzeit über die Sprachschaltfläche wechseln. Mehrsprachigkeit ist ein zentrales Anliegen der Schweizer KI-Bemühungen, neben Neutralität und Föderalismus, und Ihre Antworten helfen zu entscheiden, wie die KI mit den Sprachen der Schweiz umgehen soll.",
-    },
-  ],
   hero: {
     question: "Ihre Stimme zur KI in der Schweiz",
     tagline:
@@ -1084,35 +969,11 @@ const de: SwissDict = {
   footer: {
     heading: "Über diesen Dialog",
     intro:
-      "{name} sammelt, was ganz normale Einwohnerinnen und Einwohner in der Schweiz tatsächlich über KI denken: was sie nützlich finden, was sie beunruhigt und was die Entscheidungsträger ihrer Meinung nach wissen sollten. Die Antworten werden anonymisiert und in einem öffentlich zugänglichen Bericht veröffentlicht. Dieser Dialog ist kein Regierungsprojekt, und die Teilnahme verpflichtet Sie zu nichts.",
+      "{name} sammelt, was ganz normale Einwohnerinnen und Einwohner in der Schweiz tatsächlich über KI denken: was sie nützlich finden, was sie beunruhigt und was die Entscheidungsträger ihrer Meinung nach wissen sollten. Runde 1 lief von Juli bis Oktober 2026, und ihre Ergebnisse sind in einem frei zugänglichen Paper veröffentlicht. Dieser Dialog ist kein Regierungsprojekt, und die Teilnahme verpflichtet Sie zu nichts.",
     collaboration: "Entwickelt in Zusammenarbeit mit:",
     legal:
       "Ihre Antworten sind anonym und werden als Forschungsdaten gespeichert. Mit der Teilnahme akzeptieren Sie unsere",
     terms: "Nutzungsbedingungen und Datenschutzhinweise",
-  },
-  cookieConsent: {
-    title: "Ihre Datenschutzeinstellungen",
-    body: "Wir verwenden unbedingt erforderliche Cookies, um diesen Dialog zu betreiben. Mit Ihrer Einwilligung nutzen wir zusätzlich Analyse-Cookies, um zu verstehen, wie der Dialog genutzt wird, und ihn zu verbessern. Sie können Ihre Wahl jederzeit ändern.",
-    acceptAll: "Alle akzeptieren",
-    rejectAll: "Alle ablehnen",
-    customize: "Anpassen",
-    save: "Auswahl speichern",
-    alwaysOn: "Immer aktiv",
-    manage: "Cookies verwalten",
-    categories: {
-      necessary: {
-        label: "Unbedingt erforderlich",
-        desc: "Notwendig für den Betrieb des Dialogs: speichert Ihr Gespräch und Ihre Sprache. Immer aktiv.",
-      },
-      analytics: {
-        label: "Analyse",
-        desc: "Hilft uns zu verstehen, wie der Dialog genutzt wird, damit wir ihn verbessern können, einschliesslich Sitzungsaufzeichnung.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Wird verwendet, um Werbung über den Dialog zu messen und auszurichten.",
-      },
-    },
   },
   errorRetry: {
     message: "Das hat leider nicht geklappt.",
@@ -1426,43 +1287,6 @@ const fr: SwissDict = {
       finishWithout: "Passer",
     },
   },
-  faq: [
-    {
-      question: "De quoi s'agit-il ?",
-      answer:
-        "L'IA façonne déjà des décisions qui touchent la vie quotidienne en Suisse, pourtant on demande rarement leur avis aux habitants ordinaires. Ce dialogue recueille les propres opinions du public sur l'IA, avec ses propres mots, afin de dresser le tableau le plus complet de ce que les habitants de la Suisse attendent réellement d'elle, et non de ce que les experts supposent à leur place.",
-    },
-    {
-      question: "Qui l'organise ?",
-      answer:
-        "Public AI et Public AI Switzerland, les plus grands déployeurs de l'Apertus suisse au monde, en collaboration avec la Swiss National AI Initiative (les concepteurs d'Apertus, dont l'ETHZ, l'EPFL et le CSCS), Change.org, le Collective Intelligence Project, Swiss {ai} Weeks et Metagov. Ce n'est pas un projet gouvernemental, et participer ne vous engage à rien.",
-    },
-    {
-      question: "Dois-je connaître l'IA pour participer ?",
-      answer:
-        "Non. Les questions portent sur des choix de tous les jours : quand une IA devrait répondre ou se retenir, comment vos données devraient être traitées, si l'IA devrait fonctionner de la même façon partout en Suisse. Aucun bagage technique n'est nécessaire pour avoir un avis précieux.",
-    },
-    {
-      question: "Pourquoi cela ressemble-t-il à un chat ?",
-      answer:
-        "Au lieu d'un formulaire figé, notre intervieweur vous pose de courtes questions sur l'IA suisse et rebondit sur vos réponses, afin de saisir le raisonnement derrière vos avis plutôt qu'une simple case cochée. Certaines questions apparaissent sous forme de cartes (un choix rapide, un classement, une carte) auxquelles vous répondez sur place. Vous pouvez terminer la conversation quand vous le souhaitez.",
-    },
-    {
-      question: "Est-ce anonyme ?",
-      answer:
-        "Oui. Nous ne demandons ni votre nom ni votre e-mail. Un cookie de courte durée relie votre session le temps de cette conversation, et vos réponses sont conservées comme données de recherche anonymes. Nous demandons votre canton uniquement pour comprendre comment les avis diffèrent entre régions, jamais pour vous identifier.",
-    },
-    {
-      question: "Qu'advient-il de ce que je dis ?",
-      answer:
-        "Vos réponses sont anonymisées et publiées dans un rapport public ouvert, et seront lues par celles et ceux qui façonnent la politique suisse en matière d'IA ainsi que par ceux qui construisent et déploient l'IA suisse. Vos contributions alimentent directement la prochaine [Charte suisse de l'IA](https://www.apertus-ai.org/pages/charter/). Votre voix s'inscrit dans le compte rendu, aux côtés de celles de milliers d'autres habitants.",
-    },
-    {
-      question: "L'IA répondra-t-elle dans ma langue ?",
-      answer:
-        "Oui, cette conversation se déroule en allemand, français, italien ou anglais, et vous pouvez changer à tout moment via le bouton de langue. Le multilinguisme est un engagement central de l'effort suisse en matière d'IA, au même titre que la neutralité et le fédéralisme, et vos réponses aident à décider comment l'IA devrait gérer les langues de la Suisse.",
-    },
-  ],
   hero: {
     question: "Votre voix sur l'IA en Suisse",
     tagline:
@@ -1509,35 +1333,11 @@ const fr: SwissDict = {
   footer: {
     heading: "À propos de ce dialogue",
     intro:
-      "{name} recueille ce que les habitants ordinaires de toute la Suisse pensent réellement de l'IA : ce qu'ils trouvent utile, ce qui les préoccupe et ce qu'ils voudraient faire savoir aux décideurs. Les réponses sont anonymisées et publiées dans un rapport public ouvert. Ce dialogue n'est pas un projet gouvernemental, et participer ne vous engage à rien.",
+      "{name} recueille ce que les habitants ordinaires de toute la Suisse pensent réellement de l'IA : ce qu'ils trouvent utile, ce qui les préoccupe et ce qu'ils voudraient faire savoir aux décideurs. Le premier tour s'est déroulé de juillet à octobre 2026, et ses résultats sont publiés dans un article en accès libre. Ce dialogue n'est pas un projet gouvernemental, et participer ne vous engage à rien.",
     collaboration: "Conçu en collaboration avec :",
     legal:
       "Vos réponses sont anonymes et conservées comme données de recherche. En participant, vous acceptez nos",
     terms: "Conditions d'utilisation et l'avis de confidentialité",
-  },
-  cookieConsent: {
-    title: "Vos choix de confidentialité",
-    body: "Nous utilisons des cookies strictement nécessaires pour faire fonctionner ce dialogue. Avec votre consentement, nous utilisons également des cookies d'analyse pour comprendre comment le dialogue est utilisé et l'améliorer. Vous pouvez modifier votre choix à tout moment.",
-    acceptAll: "Tout accepter",
-    rejectAll: "Tout refuser",
-    customize: "Personnaliser",
-    save: "Enregistrer les choix",
-    alwaysOn: "Toujours actifs",
-    manage: "Gérer les cookies",
-    categories: {
-      necessary: {
-        label: "Strictement nécessaires",
-        desc: "Nécessaires au fonctionnement du dialogue : mémorisent votre conversation et votre langue. Toujours actifs.",
-      },
-      analytics: {
-        label: "Analyse",
-        desc: "Nous aident à comprendre comment le dialogue est utilisé afin de l'améliorer, y compris l'enregistrement de session.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Utilisés pour mesurer et cibler la publicité concernant le dialogue.",
-      },
-    },
   },
   errorRetry: { message: "Cela n'a pas fonctionné.", retry: "Réessayer" },
   quoteWall: { readMore: "Lire la citation complète", showLess: "Réduire" },
@@ -1846,43 +1646,6 @@ const it: SwissDict = {
       finishWithout: "Salta",
     },
   },
-  faq: [
-    {
-      question: "Di cosa si tratta?",
-      answer:
-        "In Svizzera l'IA sta già plasmando decisioni che riguardano la vita quotidiana, eppure alle persone comuni viene chiesto di rado cosa ne pensano. Questo dialogo raccoglie le opinioni del pubblico sull'IA, con le sue stesse parole, per costruire il quadro più completo di ciò che le persone in Svizzera vogliono davvero da essa, e non di ciò che gli esperti danno per scontato al posto loro.",
-    },
-    {
-      question: "Chi lo gestisce?",
-      answer:
-        "Public AI e Public AI Switzerland, i maggiori operatori dell'Apertus svizzero al mondo, in collaborazione con la Swiss National AI Initiative (gli sviluppatori di Apertus, tra cui ETHZ, EPFL e CSCS), Change.org, il Collective Intelligence Project, Swiss {ai} Weeks e Metagov. Non è un progetto governativo, e partecipare non ti impegna a nulla.",
-    },
-    {
-      question: "Devo sapere qualcosa sull'IA per partecipare?",
-      answer:
-        "No. Le domande riguardano scelte di tutti i giorni: quando un'IA dovrebbe rispondere o trattenersi, come dovrebbero essere trattati i tuoi dati, se l'IA dovrebbe funzionare allo stesso modo ovunque in Svizzera. Non serve alcun background tecnico per avere un'opinione preziosa.",
-    },
-    {
-      question: "Perché sembra una chat?",
-      answer:
-        "Invece di un modulo fisso, il nostro intervistatore ti pone brevi domande sull'IA svizzera e approfondisce le tue risposte, così da cogliere il ragionamento dietro le tue opinioni e non solo una casella spuntata. Alcune domande appaiono come schede (una scelta rapida, una classifica, una mappa) a cui rispondi sul momento. Puoi terminare la conversazione quando vuoi.",
-    },
-    {
-      question: "È anonimo?",
-      answer:
-        "Sì. Non chiediamo né il tuo nome né la tua e-mail. Un cookie di breve durata collega la tua sessione per questa sola conversazione, e le tue risposte sono conservate come dati di ricerca anonimi. Chiediamo il cantone solo per capire come le opinioni differiscono tra le regioni, mai per identificarti.",
-    },
-    {
-      question: "Cosa succede a ciò che dico?",
-      answer:
-        "Le tue risposte vengono anonimizzate e pubblicate in un rapporto pubblico aperto, e saranno lette da chi plasma la politica svizzera sull'IA e da chi costruisce e mette in funzione l'IA svizzera. I tuoi contributi confluiscono direttamente nella prossima [Carta svizzera dell'IA](https://www.apertus-ai.org/pages/charter/). La tua voce entra a far parte del resoconto, insieme a quelle di migliaia di altri abitanti.",
-    },
-    {
-      question: "L'IA risponderà nella mia lingua?",
-      answer:
-        "Sì, questa conversazione si svolge in tedesco, francese, italiano o inglese, e puoi cambiare in qualsiasi momento con il pulsante della lingua. Il multilinguismo è un impegno centrale dello sforzo svizzero sull'IA, insieme a neutralità e federalismo, e le tue risposte aiutano a decidere proprio come l'IA dovrebbe gestire le lingue della Svizzera.",
-    },
-  ],
   hero: {
     question: "La tua voce sull'IA in Svizzera",
     tagline:
@@ -1929,35 +1692,11 @@ const it: SwissDict = {
   footer: {
     heading: "Informazioni su questo dialogo",
     intro:
-      "{name} raccoglie ciò che le persone comuni in tutta la Svizzera pensano davvero dell'IA: cosa trovano utile, cosa le preoccupa e cosa vorrebbero far sapere a chi prende le decisioni. Le risposte vengono anonimizzate e pubblicate in un rapporto pubblico aperto. Questo dialogo non è un progetto governativo, e partecipare non ti impegna a nulla.",
+      "{name} raccoglie ciò che le persone comuni in tutta la Svizzera pensano davvero dell'IA: cosa trovano utile, cosa le preoccupa e cosa vorrebbero far sapere a chi prende le decisioni. Il primo turno si è svolto da luglio a ottobre 2026, e i suoi risultati sono pubblicati in un articolo ad accesso libero. Questo dialogo non è un progetto governativo, e partecipare non ti impegna a nulla.",
     collaboration: "Realizzato in collaborazione con:",
     legal:
       "Le tue risposte sono anonime e conservate come dati di ricerca. Partecipando, accetti le nostre",
     terms: "Condizioni d'uso e l'informativa sulla privacy",
-  },
-  cookieConsent: {
-    title: "Le tue scelte sulla privacy",
-    body: "Utilizziamo cookie strettamente necessari per far funzionare questo dialogo. Con il tuo consenso utilizziamo anche cookie di analisi per capire come viene utilizzato il dialogo e migliorarlo. Puoi modificare la tua scelta in qualsiasi momento.",
-    acceptAll: "Accetta tutti",
-    rejectAll: "Rifiuta tutti",
-    customize: "Personalizza",
-    save: "Salva le scelte",
-    alwaysOn: "Sempre attivi",
-    manage: "Gestisci i cookie",
-    categories: {
-      necessary: {
-        label: "Strettamente necessari",
-        desc: "Necessari per far funzionare il dialogo: memorizzano la conversazione e la lingua. Sempre attivi.",
-      },
-      analytics: {
-        label: "Analisi",
-        desc: "Ci aiutano a capire come viene utilizzato il dialogo per migliorarlo, inclusa la registrazione della sessione.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Utilizzati per misurare e indirizzare la pubblicità relativa al dialogo.",
-      },
-    },
   },
   errorRetry: { message: "Qualcosa non ha funzionato.", retry: "Riprova" },
   quoteWall: { readMore: "Leggi la citazione completa", showLess: "Mostra meno" },
@@ -2270,43 +2009,6 @@ const rm: SwissDict = {
     placeholder: "Scriver qua…",
     stem: "Cun mes agens pleds: …",
   },
-  faq: [
-    {
-      question: "Da tge va i qua?",
-      answer:
-        "L'IA furma gia oz decisiuns che pertutgan la vita da mintgadi en Svizra, ma persunas ordinarias vegnan mo darar dumandadas tge ch'ellas pensan. Quest dialog rimna las atgnas vestas da la publicitad davart l'IA, cun ses atgens pleds, per crear il maletg il pli cumplet da quai ch'las persunas en Svizra vulan propi dad ella, e betg quai ch'ils experts supponan a lur plaz.",
-    },
-    {
-      question: "Tgi maina quai?",
-      answer:
-        "Public AI e Public AI Switzerland, ils pli gronds operaturs da l'Apertus svizzer sin il mund, en collavuraziun cun la Swiss National AI Initiative (ils constructurs dad Apertus, tranter auter ETHZ, EPFL e CSCS), Change.org, il Collective Intelligence Project, Swiss {ai} Weeks e Metagov. Quai n'è betg in project statal, e la participaziun na Vus oblighescha a nagut.",
-    },
-    {
-      question: "Stoss jau savair insatge davart l'IA per participar?",
-      answer:
-        "Na. Las dumondas concernan decisiuns da mintgadi: cura ch'ina IA duess respunder u sa retegnair, co che Vossas datas duessan vegnir tractadas, sche l'IA duess funcziunar da medem sez dapertut en Svizra. Vus na dovrais nagin fund tecnic per avair in'opiniun preziusa.",
-    },
-    {
-      question: "Pertge para quai in chat?",
-      answer:
-        "Empè d'in formular fix, noss intervistader As pona curtas dumondas davart l'IA svizra e dumonda vinavant tar Vossas respostas, per ch'i chattian il raschunament davos Vossas vestas e betg mo in crousch. Tschertas dumondas cumparan sco chartas (ina tscherna svelta, ina classifica, ina charta) che Vus respundais sin plaz. Vus pudais terminar la conversaziun cura che Vus vulais.",
-    },
-    {
-      question: "È quai anonim?",
-      answer:
-        "Gea. Nus na dumandain ni Voss num ni Voss e-mail. In cookie da curta durada colliescha Vossa sesida durant questa suletta conversaziun, e Vossas respostas vegnan memorisadas sco datas da perscrutaziun anonimas. Nus dumandain mo davart Voss chantun per chapir co ch'las vestas sa differenzieschan tranter las regiuns, mai per As identifitgar.",
-    },
-    {
-      question: "Tge capita cun quai che jau di?",
-      answer:
-        "Vossas respostas vegnan anonimisadas e publitgadas en in rapport public avert, e vegnan legidas da las persunas che furman la politica svizra davart l'IA sco er da quellas che construeschan e mettan en funcziun l'IA svizra. Vossas contribuziuns influeschan directamain en la proxima [Charta svizra da l'IA](https://www.apertus-ai.org/pages/charter/). Vossa vusch daventa part dal protocol, ensemen cun quellas da millis dad autras persunas.",
-    },
-    {
-      question: "Respunda l'IA en mia lingua?",
-      answer:
-        "Gea, questa conversaziun sa fa per tudestg, franzos, talian, englais u rumantsch, e Vus pudais midar da tut temp cul buttun da lingua. La plurilinguitad è in engaschament central dal sforz svizzer davart l'IA, sper la neutralitad ed il federalissem, e Vossas respostas gidan a decider co ch'l'IA duess tractar las linguas da la Svizra.",
-    },
-  ],
   hero: {
     question: "Vossa vusch davart l'IA en Svizra",
     tagline:
@@ -2353,35 +2055,11 @@ const rm: SwissDict = {
   footer: {
     heading: "Davart quest dialog",
     intro:
-      "{name} rimna quai che burgais ordinaris en tut la Svizra pensan propi davart l'IA: tge ch'els chattan util, tge ch'als preoccupescha e tge ch'els vulessan laschar savair a las persunas che prendan decisiuns. Las respostas vegnan anonimisadas e publitgadas en in rapport public avert. Quest dialog n'è betg in project statal, e la participaziun na Vus oblighescha a nagut.",
+      "{name} rimna quai che burgais ordinaris en tut la Svizra pensan propi davart l'IA: tge ch'els chattan util, tge ch'als preoccupescha e tge ch'els vulessan laschar savair a las persunas che prendan decisiuns. L'emprima runda ha durà da fanadur fin october 2026, e ses resultats èn publitgads en in studi avert. Quest dialog n'è betg in project statal, e la participaziun na Vus oblighescha a nagut.",
     collaboration: "Realisà en collavuraziun cun:",
     legal:
       "Vossas respostas èn anonimas e vegnan memorisadas sco datas da perscrutaziun. Cun la participaziun acceptais Vus noss",
     terms: "Cundiziuns d'utilisaziun e la Decleraziun da protecziun da datas",
-  },
-  cookieConsent: {
-    title: "Vossas tschernas da protecziun da datas",
-    body: "Nus utilisain cookies strictamain necessaris per far ir quest dialog. Cun Voss consentiment utilisain nus era cookies d'analisa per chapir co ch'il dialog vegn utilisà e per al meglierar. Vus pudais midar Vossa tscherna da tut temp.",
-    acceptAll: "Acceptar tut",
-    rejectAll: "Refusar tut",
-    customize: "Persunalisar",
-    save: "Memorisar las tschernas",
-    alwaysOn: "Adina activ",
-    manage: "Administrar ils cookies",
-    categories: {
-      necessary: {
-        label: "Strictamain necessari",
-        desc: "Necessari per far ir il dialog: memorisescha Vossa conversaziun e Vossa lingua. Adina activ.",
-      },
-      analytics: {
-        label: "Analisa",
-        desc: "Ans gida a chapir co ch'il dialog vegn utilisà per ch'i pudian al meglierar, inclus la registraziun da la sesida.",
-      },
-      marketing: {
-        label: "Marketing",
-        desc: "Vegn utilisà per mesirar e drizzar reclama davart il dialog.",
-      },
-    },
   },
   errorRetry: { message: "Quai n'ha betg funcziunà.", retry: "Empruvar danovamain" },
   quoteWall: { readMore: "Leger la citaziun cumplaina", showLess: "Mussar main" },

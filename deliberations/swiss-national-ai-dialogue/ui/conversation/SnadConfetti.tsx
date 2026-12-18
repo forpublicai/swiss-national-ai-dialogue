@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const PIECE_COUNT = 28;
-const COLORS = ["var(--primary)", "#8F1015", "#111111", "#D9D9D5"];
+const COLORS = ["var(--primary)", "#A8200C", "#111111", "#D9D9D5"];
 
 type Piece = {
   left: number;
