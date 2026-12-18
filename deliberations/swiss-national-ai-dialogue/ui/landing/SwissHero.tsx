@@ -79,6 +79,7 @@ export function SwissHero({
   inInterview = false,
   onHome,
   headerExtra,
+  notice,
 }: LandingHeroProps) {
   const pathname = usePathname();
   const homeHref = pathname === "/" ? "/" : `/${slug}`;
@@ -131,6 +132,7 @@ export function SwissHero({
           </Link>
           {inInterview && headerExtra ? headerExtra : <SwissLanguageToggle />}
         </div>
+        {notice}
       </header>
 
       <div

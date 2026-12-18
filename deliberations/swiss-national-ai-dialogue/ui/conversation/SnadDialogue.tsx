@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 
 
+import { PracticeNotice } from "./PracticeNotice";
 import { SnadConfetti } from "./SnadConfetti";
 import {
   SnadProgressNav,
@@ -57,18 +58,16 @@ function isUnansweredValue(value: unknown): boolean {
 
 export function SnadDialogue({
   initialSession,
-  participantCount,
+  practice,
   onboarding,
   active,
   onHome,
-  onSessionUpdate,
 }: {
   initialSession: SnadSessionPayload | null;
-  participantCount: number;
+  practice: boolean;
   onboarding: SnadOnboarding;
   active: boolean;
   onHome: () => void;
-  onSessionUpdate: (session: SnadSessionPayload) => void;
 }) {
   const locale = useSwissLocale();
   const dict = useSwissDict();
@@ -100,9 +99,8 @@ export function SnadDialogue({
       setSession(next);
       setLivePeek(null);
       setError(null);
-      onSessionUpdate(next);
     },
-    [onSessionUpdate],
+    [],
   );
 
   const selectSection = useCallback((key: string | null) => {
@@ -404,9 +402,10 @@ export function SnadDialogue({
         {confettiBurst > 0 && <SnadConfetti key={confettiBurst} />}
         <SwissHero
           slug={SLUG}
-          interviewCount={participantCount}
+          interviewCount={0}
           inInterview
           onHome={onHome}
+          notice={practice ? <PracticeNotice onResults={onHome} /> : undefined}
           headerExtra={
             session && localizedTopics ? (
               <SnadSectionMenu
