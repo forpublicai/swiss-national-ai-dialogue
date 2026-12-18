@@ -609,7 +609,7 @@ const en: SwissDict = {
   footer: {
     heading: "About this dialogue",
     intro:
-      "{name} gathers what ordinary residents across Switzerland actually think about AI: what they find useful, what concerns them, and what they'd want decision-makers to know. Answers are anonymised and published in an open public report. This dialogue is not a government project, and taking part does not commit you to anything.",
+      "{name} gathers what ordinary residents across Switzerland actually think about AI: what they find useful, what concerns them, and what they'd want decision-makers to know. Round 1 ran from July to October 2026, and its results are published in an open paper. This dialogue is not a government project, and taking part does not commit you to anything.",
     collaboration: "Built in collaboration with:",
     legal:
       "Your responses are anonymous and stored as research data. By taking part you agree to our",
@@ -969,7 +969,7 @@ const de: SwissDict = {
   footer: {
     heading: "Über diesen Dialog",
     intro:
-      "{name} sammelt, was ganz normale Einwohnerinnen und Einwohner in der Schweiz tatsächlich über KI denken: was sie nützlich finden, was sie beunruhigt und was die Entscheidungsträger ihrer Meinung nach wissen sollten. Die Antworten werden anonymisiert und in einem öffentlich zugänglichen Bericht veröffentlicht. Dieser Dialog ist kein Regierungsprojekt, und die Teilnahme verpflichtet Sie zu nichts.",
+      "{name} sammelt, was ganz normale Einwohnerinnen und Einwohner in der Schweiz tatsächlich über KI denken: was sie nützlich finden, was sie beunruhigt und was die Entscheidungsträger ihrer Meinung nach wissen sollten. Runde 1 lief von Juli bis Oktober 2026, und ihre Ergebnisse sind in einem frei zugänglichen Paper veröffentlicht. Dieser Dialog ist kein Regierungsprojekt, und die Teilnahme verpflichtet Sie zu nichts.",
     collaboration: "Entwickelt in Zusammenarbeit mit:",
     legal:
       "Ihre Antworten sind anonym und werden als Forschungsdaten gespeichert. Mit der Teilnahme akzeptieren Sie unsere",
@@ -1333,7 +1333,7 @@ const fr: SwissDict = {
   footer: {
     heading: "À propos de ce dialogue",
     intro:
-      "{name} recueille ce que les habitants ordinaires de toute la Suisse pensent réellement de l'IA : ce qu'ils trouvent utile, ce qui les préoccupe et ce qu'ils voudraient faire savoir aux décideurs. Les réponses sont anonymisées et publiées dans un rapport public ouvert. Ce dialogue n'est pas un projet gouvernemental, et participer ne vous engage à rien.",
+      "{name} recueille ce que les habitants ordinaires de toute la Suisse pensent réellement de l'IA : ce qu'ils trouvent utile, ce qui les préoccupe et ce qu'ils voudraient faire savoir aux décideurs. Le premier tour s'est déroulé de juillet à octobre 2026, et ses résultats sont publiés dans un article en accès libre. Ce dialogue n'est pas un projet gouvernemental, et participer ne vous engage à rien.",
     collaboration: "Conçu en collaboration avec :",
     legal:
       "Vos réponses sont anonymes et conservées comme données de recherche. En participant, vous acceptez nos",
@@ -1692,7 +1692,7 @@ const it: SwissDict = {
   footer: {
     heading: "Informazioni su questo dialogo",
     intro:
-      "{name} raccoglie ciò che le persone comuni in tutta la Svizzera pensano davvero dell'IA: cosa trovano utile, cosa le preoccupa e cosa vorrebbero far sapere a chi prende le decisioni. Le risposte vengono anonimizzate e pubblicate in un rapporto pubblico aperto. Questo dialogo non è un progetto governativo, e partecipare non ti impegna a nulla.",
+      "{name} raccoglie ciò che le persone comuni in tutta la Svizzera pensano davvero dell'IA: cosa trovano utile, cosa le preoccupa e cosa vorrebbero far sapere a chi prende le decisioni. Il primo turno si è svolto da luglio a ottobre 2026, e i suoi risultati sono pubblicati in un articolo ad accesso libero. Questo dialogo non è un progetto governativo, e partecipare non ti impegna a nulla.",
     collaboration: "Realizzato in collaborazione con:",
     legal:
       "Le tue risposte sono anonime e conservate come dati di ricerca. Partecipando, accetti le nostre",
@@ -2055,7 +2055,7 @@ const rm: SwissDict = {
   footer: {
     heading: "Davart quest dialog",
     intro:
-      "{name} rimna quai che burgais ordinaris en tut la Svizra pensan propi davart l'IA: tge ch'els chattan util, tge ch'als preoccupescha e tge ch'els vulessan laschar savair a las persunas che prendan decisiuns. Las respostas vegnan anonimisadas e publitgadas en in rapport public avert. Quest dialog n'è betg in project statal, e la participaziun na Vus oblighescha a nagut.",
+      "{name} rimna quai che burgais ordinaris en tut la Svizra pensan propi davart l'IA: tge ch'els chattan util, tge ch'als preoccupescha e tge ch'els vulessan laschar savair a las persunas che prendan decisiuns. L'emprima runda ha durà da fanadur fin october 2026, e ses resultats èn publitgads en in studi avert. Quest dialog n'è betg in project statal, e la participaziun na Vus oblighescha a nagut.",
     collaboration: "Realisà en collavuraziun cun:",
     legal:
       "Vossas respostas èn anonimas e vegnan memorisadas sco datas da perscrutaziun. Cun la participaziun acceptais Vus noss",
